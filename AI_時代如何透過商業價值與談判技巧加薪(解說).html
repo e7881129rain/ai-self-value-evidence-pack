@@ -1,0 +1,3261 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head><script type='text/javascript' nonce='EsPbndHvzqG4xIjIMqQ0Dw==' src='https://contribution.usercontent.google.com/ZRGKuwsw7wEzMyvF1jQAWi_x078bPQjjmj_AiNfgaTmBgjoeAjh0Qs-P3a9B7xat8dodZTVGOBhk7O6zMOu40f3W_PrAt0wDj0OdEvDxcwzKA8_FOwXfLdcTykrnLSVNg-8p8x8LrCzqhMUlr2lVFbOEAHJ6iGbXA6Ij_iQCoQuuZfyd7NIMfuNGQ1PXiTH9z9YCApbYk7GzoIIFhZzTwVCzh8DCeZFWN9pjQ5xWWZEkh-tboyAd-grquARrxFkguFIxvy9rf9vTR1vHalZy026OyJGXgNj6u8BQVdPYguJVTiYuMqhIkxPshlWrMxGWl3TjiHddhfMEh78oQfR2ZcY8ycoS3paljatHp6mD4yTRaOOCbS-IEWLWfzJiKIzRaXK24kFlPZdR3Ft_Ed9XywKrvPH0t_jSC2aROfAFa15j4SmmNMJDT_A_l0t0593SekBzJF_z7FiLmJGkuHatXKoph0_YvrZXQ7ph-BP7WsA33CdsurXN1z4qpOTAngw_4rM78doYW9_1_AmSVKArl8-FEBGo7vneRq04oC80MNQTtdnEeDRrQMyRQrLhKcbzosCrpFvarpNr4dAJ3juQsoADtHmpHb2dsKfHPR7p3PXLjjqSoqjRw0hnf9PzpYU7qGvXeS2fod1pAfNoibtRvJikztWID3tqJKwbqL32YZ4IkkIbVgS2MoLXvWCS3AEW62AIo6Bh401KnA-NrXmBGJh6NATwt9-gPz2PKmFFUrY-dI04F5pX2w4v-MrmeEE0qr9O4buH91zusA65qAldIe_rgLE3wczvcNGNBGNuezRVdiILDRimqQBMiqRB9F-LizlYPD61LpnquA1EOf0yOd9Ee_eipE1bskDwPtOAWlDJGr3ibonfczQNgX_LQsqv-shCg1PBK2Wq370'></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="briefing">
+<title>AI時代下的自我價值證據包｜儀表板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing style tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* 2. Traditional Chinese & Briefing typography pairing */
+  --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+  --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+  /* Shape & borders */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* 3. Shared semantic, type scale, spacing, and motion tokens */
+  --positive: #2b6e52;
+  --positive-bg: #e7f3ed;
+  --warning: #9a5b00;
+  --warning-bg: #fdf2dc;
+  --error-bg: #fbeae8;
+  --tag-bg: #f5e6c4;
+  --secondary-tint: #eaf2f5;
+  --btn-secondary-border: #c8c4b8;
+  --focus: #1f4e5f;
+
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1240px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Dossier section bars */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--label-size);
+  letter-spacing: 0.04em;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: 0;
+}
+.en-mono {
+  font-family: var(--font-label);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--surface-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+}
+
+/* Header & Masthead */
+.masthead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 700;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0;
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  color: var(--secondary);
+  margin: 0;
+  max-width: 68ch;
+  line-height: 1.5;
+}
+.section-heading {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.2;
+  margin: 0;
+  color: var(--on-surface);
+}
+.section-sub {
+  font-size: var(--body-size);
+  color: var(--on-surface-variant);
+  margin: var(--space-xs) 0 0 0;
+  max-width: 68ch;
+}
+
+/* Quick Jump Nav */
+.quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.nav-link:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+
+/* Figure cards & KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.kpi-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+.kpi-value {
+  font-family: var(--font-headline);
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.15;
+  color: var(--on-surface);
+}
+.kpi-foot {
+  font-size: var(--label-size);
+  color: var(--secondary);
+  font-weight: 500;
+}
+.kpi-foot.warn { color: var(--error); }
+.kpi-foot.good { color: var(--positive); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--secondary);
+}
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--btn-secondary-border);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+.btn-accent {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--outline);
+}
+.btn-accent:hover:not(:disabled) {
+  background: var(--tag-bg);
+}
+.btn-danger {
+  background: var(--error-bg);
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--error);
+  color: var(--on-error);
+}
+.btn.is-active {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+
+/* Chips & Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--label-size);
+  font-weight: 600;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  background: var(--tag-bg);
+  color: var(--tertiary);
+}
+.tag-slate {
+  background: var(--secondary-tint);
+  color: var(--secondary);
+}
+.tag-positive {
+  background: var(--positive-bg);
+  color: var(--positive);
+}
+.tag-error {
+  background: var(--error-bg);
+  color: var(--error);
+}
+.tag-gold {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+/* Section 01: Competency Flywheel */
+.flywheel-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.flywheel-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.flywheel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.flywheel-svg-box {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-sm) 0;
+}
+.flywheel-svg {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  overflow: visible;
+}
+.fw-ring-bg {
+  fill: none;
+  stroke: var(--outline-variant);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.fw-ring-active {
+  fill: none;
+  stroke: var(--data-1);
+  stroke-width: 3;
+  transition: stroke var(--dur-short) var(--ease-out), transform var(--dur-long) var(--ease-out);
+  transform-origin: 220px 220px;
+}
+.fw-ring-active.stall-mode {
+  stroke: var(--data-4);
+  stroke-dasharray: 8 6;
+}
+.fw-node {
+  cursor: pointer;
+}
+.fw-node-circle {
+  fill: var(--surface-container-low);
+  stroke: var(--outline-variant);
+  stroke-width: 1.5;
+  transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+}
+.fw-node:hover .fw-node-circle {
+  stroke: var(--secondary);
+  fill: var(--surface-container);
+}
+.fw-node.active .fw-node-circle {
+  fill: var(--primary);
+  stroke: var(--primary);
+}
+.fw-node.stall-blocked .fw-node-circle {
+  fill: var(--surface-container);
+  stroke: var(--outline-variant);
+  opacity: 0.55;
+}
+.fw-node.stall-alert .fw-node-circle {
+  fill: var(--error-bg);
+  stroke: var(--error);
+  stroke-width: 2.5;
+}
+.fw-node-num {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--secondary);
+  pointer-events: none;
+}
+.fw-node.active .fw-node-num {
+  fill: var(--primary-container);
+}
+.fw-node-title {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: var(--on-surface);
+  pointer-events: none;
+}
+.fw-node.active .fw-node-title {
+  fill: var(--on-primary);
+}
+.fw-node.stall-alert .fw-node-title {
+  fill: var(--error);
+}
+.fw-center-circle {
+  fill: var(--surface-container);
+  stroke: var(--outline);
+  stroke-width: 1.5;
+}
+.fw-center-circle.stall-mode {
+  fill: var(--error-bg);
+  stroke: var(--error);
+}
+.fw-center-title {
+  font-family: var(--font-headline);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--on-surface);
+}
+.fw-center-sub {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--secondary);
+}
+.fw-center-sub.stall-mode {
+  fill: var(--error);
+}
+.flywheel-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.detail-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md);
+  border-radius: 0 0 var(--rounded) var(--rounded);
+}
+.aside-box.warn {
+  background: var(--error-bg);
+  border-top-color: var(--error);
+}
+
+/* Section 02: 5 Skills */
+.skill-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.skill-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.skill-card:hover {
+  border-color: var(--secondary);
+}
+.skill-card.active {
+  border-color: var(--primary);
+  box-shadow: inset 0 3px 0 var(--primary-container);
+  background: var(--surface-container-low);
+}
+.skill-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+.skill-card-title {
+  font-family: var(--font-headline);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+  line-height: 1.3;
+}
+.skill-card-sub {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+.skill-mastery-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.skill-mastery-btn.mastered {
+  background: var(--positive-bg);
+  color: var(--positive);
+  border-color: var(--positive);
+}
+
+.skill-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.briefing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  background: var(--surface-container-low);
+}
+.briefing-table th {
+  text-align: left;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+  background: var(--surface-container);
+  border-bottom: var(--section-rule);
+  padding: var(--space-sm) var(--space-md);
+}
+.briefing-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.briefing-table tr.is-selected {
+  background: var(--secondary-tint);
+}
+.briefing-table tbody tr.clickable-row {
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.briefing-table tbody tr.clickable-row:hover {
+  background: var(--surface-container);
+}
+
+/* Prompt box */
+.prompt-box {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 260px;
+  overflow-y: auto;
+  color: var(--on-surface);
+}
+.copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.inline-feedback {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--positive);
+}
+
+/* Form controls */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.field-input, .field-select, .field-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border: 1px solid var(--btn-secondary-border);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.field-select {
+  padding-right: var(--space-xl);
+}
+.field-textarea {
+  min-height: 76px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.field-input:focus, .field-select:focus, .field-textarea:focus {
+  border-color: var(--focus);
+}
+
+/* Nash & Brief interactive lab */
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.slider-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.range-input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--secondary);
+  cursor: pointer;
+}
+.nash-bar {
+  display: flex;
+  height: 28px;
+  width: 100%;
+  border-radius: var(--rounded);
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container);
+}
+.nash-seg-batna {
+  background: var(--data-1);
+  color: var(--on-primary);
+  font-size: var(--label-size);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: width var(--dur-short) var(--ease-out);
+}
+.nash-seg-user {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: var(--label-size);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: width var(--dur-short) var(--ease-out);
+}
+.nash-seg-comp {
+  background: var(--data-context);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+/* Section 03: Trigger Matrix */
+.diagnostic-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+}
+.diag-q {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+}
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.matrix-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Section 04: 90-Day Blueprint */
+.blueprint-top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+.chart-wrap {
+  position: relative;
+  min-height: 290px;
+  width: 100%;
+}
+.phase-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  justify-content: center;
+}
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--data-1);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.progress-fill.p2 { background: var(--data-2); }
+.progress-fill.p3 { background: var(--data-3); }
+
+.milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.milestone-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.milestone-card.is-done {
+  border-color: var(--positive);
+  background: var(--positive-bg);
+}
+.milestone-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+.check-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--rounded);
+  border: 1.5px solid var(--outline);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.milestone-card.is-done .check-btn {
+  background: var(--positive);
+  border-color: var(--positive);
+  color: var(--on-error);
+}
+.milestone-note-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 0.85rem;
+}
+
+/* Container query example on card wrappers */
+.card-wrapper { container-type: inline-size; }
+@container (max-width: 420px) {
+  .detail-grid-2 { grid-template-columns: 1fr; }
+}
+
+/* Empty state */
+.empty-state {
+  padding: var(--space-xl);
+  text-align: center;
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Footer sources */
+.sources-footer {
+  border-top: var(--section-rule);
+  padding-top: var(--space-md);
+  color: var(--on-surface-variant);
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Utility spacing */
+.stack-sm { display: flex; flex-direction: column; gap: var(--space-sm); }
+.stack-md { display: flex; flex-direction: column; gap: var(--space-md); }
+.stack-lg { display: flex; flex-direction: column; gap: var(--space-lg); }
+.row-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* Responsive breakpoint */
+@media (max-width: 900px) {
+  .flywheel-layout,
+  .skill-workbench,
+  .matrix-layout,
+  .blueprint-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .figure-card {
+    padding: var(--space-md);
+  }
+  .slider-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <!-- MASTHEAD & LIVE KPI HEADER -->
+  <header class="masthead">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">BRIEFING DOSSIER</span>
+        <span class="dossier-meta">AI 職場價值與談判系統 · 5 SKILLS · FLYWHEEL · 90-DAY BLUEPRINT</span>
+      </div>
+      <span class="dossier-meta en-mono" id="save-status-badge">已就緒 · 本機自動保存</span>
+    </div>
+
+    <div>
+      <h1 class="title">AI時代下的自我價值證據包</h1>
+      <p class="standfirst">從「只把雜事做快 8 倍」的執行陷阱突圍——串聯 5 套核心 Skill、能力飛輪、職場事件觸發矩陣與 90 天落地藍圖，將 AI 產出轉化為合作剩餘與薪資議價權重。</p>
+      <p class="section-sub"><strong>P1 完整使用包（2026-12-19）：</strong>本頁是輔助儀表板；正式入口請先讀 START-HERE.md，定義以 P0-修正說明.md 與 router.md 為準。</p>
+    </div>
+
+    <nav class="quick-nav" aria-label="儀表板區塊快速導覽">
+      <button type="button" class="nav-link" onclick="scrollToSection(&#39;sec-flywheel&#39;)">
+        <span class="index-num">01</span> 能力飛輪模擬
+      </button>
+      <button type="button" class="nav-link" onclick="scrollToSection(&#39;sec-skills&#39;)">
+        <span class="index-num">02</span> 5 套核心 Skill 與工具箱
+      </button>
+      <button type="button" class="nav-link" onclick="scrollToSection(&#39;sec-matrix&#39;)">
+        <span class="index-num">03</span> 職場事件觸發矩陣
+      </button>
+      <button type="button" class="nav-link" onclick="scrollToSection(&#39;sec-blueprint&#39;)">
+        <span class="index-num">04</span> 90 天落地執行藍圖
+      </button>
+    </nav>
+
+    <div class="kpi-grid">
+      <div class="figure-card kpi-card">
+        <div class="kpi-label">
+          <span>90 天落地總進度</span>
+          <i data-lucide="check-square" aria-hidden="true" width="16" height="16"></i>
+        </div>
+        <div class="kpi-value" id="kpi-blueprint-pct">0%</div>
+        <div class="kpi-foot" id="kpi-blueprint-sub">已完成 0 / 15 項里程碑</div>
+      </div>
+
+      <div class="figure-card kpi-card">
+        <div class="kpi-label">
+          <span>5 大核心 Skill 掌握度</span>
+          <i data-lucide="layers" aria-hidden="true" width="16" height="16"></i>
+        </div>
+        <div class="kpi-value" id="kpi-skill-count">0 / 5</div>
+        <div class="kpi-foot" id="kpi-skill-sub">點擊 Skill 卡片標記實戰掌握</div>
+      </div>
+
+      <div class="figure-card kpi-card">
+        <div class="kpi-label">
+          <span>納許談薪試算目標</span>
+          <i data-lucide="scale" aria-hidden="true" width="16" height="16"></i>
+        </div>
+        <div class="kpi-value" id="kpi-nash-target">130 萬</div>
+        <div class="kpi-foot good" id="kpi-nash-sub">退路 80 萬 + 50% 合作剩餘 (50 萬)</div>
+      </div>
+
+      <div class="figure-card kpi-card">
+        <div class="kpi-label">
+          <span>雜事陷阱警示基準</span>
+          <i data-lucide="alert-triangle" aria-hidden="true" width="16" height="16"></i>
+        </div>
+        <div class="kpi-value">84.7%</div>
+        <div class="kpi-foot warn">有省時者表示投入其他業務的比例（可複選，不是時間占比）</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 01: COMPETENCY FLYWHEEL -->
+  <section id="sec-flywheel" class="stack-md">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="index-num">01</span>
+        <span class="dossier-pill">COMPETENCY FLYWHEEL</span>
+        <span class="dossier-meta">互動式能力飛輪運轉模擬</span>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="section-heading">能力飛輪：如何把 AI 省下的時間滾成談判籌碼</h2>
+      <p class="section-sub">點擊飛輪上的任一節點，或切換「高價值飛輪」與「時間重分配死循環」對照模式，觀察 5 套 Skill 如何串聯成正向複利。</p>
+    </div>
+
+    <div class="flywheel-layout">
+      <div class="figure-card flywheel-stage">
+        <div class="flywheel-controls">
+          <div class="btn-group">
+            <button type="button" id="btn-fw-healthy" class="btn btn-primary" onclick="setFlywheelMode(&#39;healthy&#39;)">
+              高價值飛輪（正循環）
+            </button>
+            <button type="button" id="btn-fw-stall" class="btn btn-secondary" onclick="setFlywheelMode(&#39;stall&#39;)">
+              時間重分配風險（空轉對照）
+            </button>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="btn-fw-step" class="btn btn-secondary" onclick="stepFlywheel()">
+              <i data-lucide="rotate-cw" aria-hidden="true" width="15" height="15"></i>
+              推進一格
+            </button>
+            <button type="button" id="btn-fw-auto" class="btn btn-secondary" onclick="toggleFlywheelAuto()">
+              <i data-lucide="play" aria-hidden="true" width="15" height="15"></i>
+              自動演示
+            </button>
+          </div>
+        </div>
+
+        <div class="flywheel-svg-box">
+          <svg class="flywheel-svg" viewbox="0 0 440 440" role="img" aria-label="AI 職場價值能力飛輪互動圖">
+            <defs>
+              <marker id="arrow-slate" viewbox="0 0 10 10" refx="7" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)"></path>
+              </marker>
+              <marker id="arrow-red" viewbox="0 0 10 10" refx="7" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)"></path>
+              </marker>
+            </defs>
+
+            <!-- Outer dashed track -->
+            <circle cx="220" cy="220" r="146" class="fw-ring-bg"></circle>
+            <!-- Directional animated ring arc -->
+            <circle id="fw-active-arc" cx="220" cy="220" r="146" class="fw-ring-active" stroke-dasharray="130 788" stroke-linecap="round"></circle>
+
+            <!-- Curved flow arrows between 5 nodes (radius 146) -->
+            <path id="fw-arc-0" d="M 278 86 A 146 146 0 0 1 352 158" fill="none" stroke="var(--data-1)" stroke-width="2" marker-end="url(#arrow-slate)"></path>
+            <path id="fw-arc-1" d="M 358 265 A 146 146 0 0 1 298 344" fill="none" stroke="var(--data-1)" stroke-width="2" marker-end="url(#arrow-slate)"></path>
+            <path id="fw-arc-2" d="M 255 362 A 146 146 0 0 1 168 356" fill="none" stroke="var(--data-1)" stroke-width="2" marker-end="url(#arrow-slate)"></path>
+            <path id="fw-arc-3" d="M 118 326 A 146 146 0 0 1 78 242" fill="none" stroke="var(--data-1)" stroke-width="2" marker-end="url(#arrow-slate)"></path>
+            <path id="fw-arc-4" d="M 88 158 A 146 146 0 0 1 162 86" fill="none" stroke="var(--data-1)" stroke-width="2" marker-end="url(#arrow-slate)"></path>
+
+            <!-- Center Hub -->
+            <circle id="fw-center-bg" cx="220" cy="220" r="64" class="fw-center-circle"></circle>
+            <text id="fw-center-title" x="220" y="212" text-anchor="middle" class="fw-center-title">合作剩餘飛輪</text>
+            <text id="fw-center-sub" x="220" y="233" text-anchor="middle" class="fw-center-sub">產出 → 稀缺 → 議價權重</text>
+
+            <!-- 5 Nodes around circle: (220,74), (359,175), (306,338), (134,338), (81,175) -->
+            <g class="fw-node active" id="fw-node-0" tabindex="0" role="button" aria-label="節點 1：階段與任務定義" onclick="selectFlywheelNode(0)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();selectFlywheelNode(0);}">
+              <circle cx="220" cy="74" r="46" class="fw-node-circle"></circle>
+              <text x="220" y="64" text-anchor="middle" class="fw-node-num">01 / BRIEF</text>
+              <text x="220" y="84" text-anchor="middle" class="fw-node-title">階段與任務定義</text>
+            </g>
+
+            <g class="fw-node" id="fw-node-1" tabindex="0" role="button" aria-label="節點 2：解決商業痛點" onclick="selectFlywheelNode(1)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();selectFlywheelNode(1);}">
+              <circle cx="359" cy="175" r="46" class="fw-node-circle"></circle>
+              <text x="359" y="165" text-anchor="middle" class="fw-node-num">02 / VALUE</text>
+              <text x="359" y="185" text-anchor="middle" class="fw-node-title">解決商業痛點</text>
+            </g>
+
+            <g class="fw-node" id="fw-node-2" tabindex="0" role="button" aria-label="節點 3：前端判斷＋後端扛責" onclick="selectFlywheelNode(2)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();selectFlywheelNode(2);}">
+              <circle cx="306" cy="338" r="46" class="fw-node-circle"></circle>
+              <text x="306" y="328" text-anchor="middle" class="fw-node-num">03 / MOAT</text>
+              <text x="306" y="348" text-anchor="middle" class="fw-node-title">前端判斷＋後端扛責</text>
+            </g>
+
+            <g class="fw-node" id="fw-node-3" tabindex="0" role="button" aria-label="節點 4：商業證據可見化" onclick="selectFlywheelNode(3)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();selectFlywheelNode(3);}">
+              <circle cx="134" cy="338" r="46" class="fw-node-circle"></circle>
+              <text x="134" y="328" text-anchor="middle" class="fw-node-num">04 / PROOF</text>
+              <text x="134" y="348" text-anchor="middle" class="fw-node-title">商業證據可見化</text>
+            </g>
+
+            <g class="fw-node" id="fw-node-4" tabindex="0" role="button" aria-label="節點 5：退路與納許談薪" onclick="selectFlywheelNode(4)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();selectFlywheelNode(4);}">
+              <circle cx="81" cy="175" r="46" class="fw-node-circle"></circle>
+              <text x="81" y="165" text-anchor="middle" class="fw-node-num">05 / NASH</text>
+              <text x="81" y="185" text-anchor="middle" class="fw-node-title">退路與納許談薪</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="figure-card flywheel-detail card-wrapper" id="flywheel-detail-panel">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: 5 SKILL SYSTEM -->
+  <section id="sec-skills" class="stack-md">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="index-num">02</span>
+        <span class="dossier-pill">5-SKILL ARSENAL</span>
+        <span class="dossier-meta">實戰技能架構・互動演練・System Prompt 工具箱</span>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="section-heading">5 套核心 Skill：從任務定義到納許議價的完整武裝</h2>
+      <p class="section-sub">選擇任一套 Skill 檢視運作規則、實戰對比矩陣與專屬互動模擬器，並可一鍵複製完整 System Prompt 直接部署到日常 AI 對話。</p>
+    </div>
+
+    <div class="skill-nav-grid" id="skill-nav-grid">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="figure-card skill-workbench" id="skill-workbench">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- SECTION 03: WORKPLACE EVENT TRIGGER MATRIX -->
+  <section id="sec-matrix" class="stack-md">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="index-num">03</span>
+        <span class="dossier-pill">TRIGGER MATRIX</span>
+        <span class="dossier-meta">職場情境速查・3 階段卡關診斷・即時處方</span>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="section-heading">職場事件觸發矩陣與 3 階段談薪快篩</h2>
+      <p class="section-sub">先透過 3 題快速定位自己目前的卡關階段，再從下方 12 種高頻職場情境中篩選或搜尋，點擊任一列即可取得即時行動處方與話術。</p>
+    </div>
+
+    <!-- 3-Stage Diagnostic Check -->
+    <div class="stack-sm">
+      <div class="diagnostic-banner">
+        <div class="diag-q">
+          <div class="stack-sm">
+            <span class="tag tag-slate">自我檢測 01</span>
+            <strong>省下的時間，是否沒有明確重分配用途，也沒有形成成本、風險或產出改善？</strong>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary" id="diag-q1-yes" onclick="setDiagAnswer(&#39;q1&#39;, true)">是（常被塞滿）</button>
+            <button type="button" class="btn btn-secondary" id="diag-q1-no" onclick="setDiagAnswer(&#39;q1&#39;, false)">否（投入高價值區）</button>
+          </div>
+        </div>
+
+        <div class="diag-q">
+          <div class="stack-sm">
+            <span class="tag tag-slate">自我檢測 02</span>
+            <strong>手上有改善前後數據、跨部門影響人數與維護責任證據嗎？</strong>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary" id="diag-q2-yes" onclick="setDiagAnswer(&#39;q2&#39;, true)">有完整證據</button>
+            <button type="button" class="btn btn-secondary" id="diag-q2-no" onclick="setDiagAnswer(&#39;q2&#39;, false)">尚未量化 / 不敢開口</button>
+          </div>
+        </div>
+
+        <div class="diag-q">
+          <div class="stack-sm">
+            <span class="tag tag-slate">自我檢測 03</span>
+            <strong>公司體制是否僵化、無法依據創造的商業價值重新定價？</strong>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary" id="diag-q3-yes" onclick="setDiagAnswer(&#39;q3&#39;, true)">是（制度封閉）</button>
+            <button type="button" class="btn btn-secondary" id="diag-q3-no" onclick="setDiagAnswer(&#39;q3&#39;, false)">否（仍有調薪/分潤空間）</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-card row-between" id="diag-result-bar">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Filter & Search -->
+    <div class="figure-card stack-md">
+      <div class="filter-bar">
+        <div class="field-group" style="flex: 1 1 260px;">
+          <label class="field-label" for="matrix-search">關鍵字速查（例如：競品、週報、調薪、外包、簡報）</label>
+          <input type="text" id="matrix-search" class="field-input" placeholder="輸入職場困境或關鍵字…" oninput="setMatrixSearch(this.value)">
+        </div>
+        <div class="field-group">
+          <span class="field-label">情境類別篩選</span>
+          <div class="filter-chips" id="matrix-cat-chips">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div class="matrix-layout">
+        <div class="data-table-wrap">
+          <table class="briefing-table" aria-label="職場事件觸發矩陣">
+            <thead>
+              <tr>
+                <th>職場觸發事件</th>
+                <th>類別</th>
+                <th>對應 Skill</th>
+                <th>立即關鍵動作</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-table-body">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+          <div id="matrix-empty-state" class="empty-state" style="display: none;">
+            <strong>找不到符合條件的職場情境</strong>
+            <span class="section-sub">目前搜尋關鍵字或分類篩選無對應事件。</span>
+            <button type="button" class="btn btn-secondary" onclick="resetMatrixFilters()">清除篩選條件</button>
+          </div>
+        </div>
+
+        <div class="aside-box stack-md" id="matrix-detail-panel">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: 90-DAY EXECUTION BLUEPRINT -->
+  <section id="sec-blueprint" class="stack-md">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="index-num">04</span>
+        <span class="dossier-pill">90-DAY BLUEPRINT</span>
+        <span class="dossier-meta">階段落地藍圖・量化戰果記錄・進度匯出</span>
+      </div>
+    </div>
+
+    <div class="row-between">
+      <div>
+        <h2 class="section-heading">90 天落地執行藍圖：從任務重塑到議價變現</h2>
+        <p class="section-sub">勾選已完成的關鍵里程碑並記錄實質數據，儀表板將自動保存您的進度並更新能力轉移曲線。</p>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-secondary" onclick="exportBlueprintReport()">
+          <i data-lucide="download" aria-hidden="true" width="15" height="15"></i>
+          匯出執行報告
+        </button>
+        <button type="button" class="btn btn-danger" id="btn-reset-all" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true" width="15" height="15"></i>
+          重設所有進度
+        </button>
+      </div>
+    </div>
+
+    <div class="blueprint-top">
+      <div class="figure-card stack-md">
+        <div class="row-between">
+          <div>
+            <strong style="font-family: var(--font-headline); font-size: 1.05rem;">三階段落地進度與時間結構轉移</strong>
+            <div class="dossier-meta">隨里程碑完成度即時反映「雜事執行 vs. 商業籌碼」變化</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="blueprintChart" aria-label="90 天執行進度與價值結構圖"></canvas>
+        </div>
+      </div>
+
+      <div class="figure-card phase-progress-list" id="phase-summary-panel">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <div class="filter-chips" id="blueprint-phase-filters">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="milestone-grid" id="milestone-grid">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- SOURCES FOOTER -->
+  <footer class="sources-footer">
+    <strong>資料來源與理論依據</strong>
+    <span>本儀表板內容彙整自 Gary Chen YouTube 頻道影片《你不是不會寫 Prompt，是不會定義任務》與《學了那麼多 AI，為什麼還是沒加薪？》，以及五份實戰技能規範文件：互動式 AI 任務交辦指南（5 大欄位 Brief）、工作流程階段識別與引導技能、商業痛點識別與邊際生產力評估技能、職涯稀缺性定位與責任扛載技能、數據驅動談判與納許議價應用技能。</span>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// =========================================================================
+// 1. GROUNDED DOMAIN DATA (All strings use backtick template literals)
+// =========================================================================
+
+var FLYWHEEL_NODES = [
+  {
+    id: 0,
+    code: `NODE 01`,
+    title: `階段校準與 5 欄位任務定義`,
+    skillIds: [`skill-1`, `skill-2`],
+    input: `主管的模糊口頭需求、剛萌芽的專案想法或高失敗成本的複雜任務。`,
+    mechanism: `先用「工作流程 4 階段」判斷目前該思考、探索、決定還是執行；進入執行後再用「目標、背景、素材、邊界、DoD」5 大欄位交辦，強制 AI 先反問 3–5 題並先交付大綱。`,
+    output: `省下大量來回修改的摸索時間與 Token 成本，奪回商業意圖的主導權。`,
+    stallRisk: `若停留在 1 行動作式 Prompt（如「幫我寫份報告」），AI 只會當你的實習生猜測方向，產出平庸且須不斷重跑。`
+  },
+  {
+    id: 1,
+    code: `NODE 02`,
+    title: `痛點爆破與邊際生產力優先`,
+    skillIds: [`skill-3`],
+    input: `透過明確交辦從日常工作中釋放出的寶貴工時。`,
+    mechanism: `先確認任務用途與風險，不把合規、交接或稽核工作預設為零產值。改以「4 大商業痛點矩陣」（浪費錢、流程堵塞、重複錯誤、資料混亂）鎖定邊際 ROI 最高的題目。`,
+    output: `實質的 Δ 商業收益（幫公司多賺進原本賺不到的錢，或省下原本省不下的外包/重工成本）。`,
+    stallRisk: `在雜事陷阱中，省下的 7 小時只會立刻被主管塞滿更多 0 產值雜事，形成「做更快但薪水不變」的死循環。`
+  },
+  {
+    id: 2,
+    code: `NODE 03`,
+    title: `價值兩端轉移與稀缺護城河`,
+    skillIds: [`skill-4`],
+    input: `AI 自動化流程與可規模化的高效執行能力。`,
+    mechanism: `看清 AI 普及讓「中段產出速度」極度廉價（新手也能開外掛追上），主動往工作流程的「最前端（高價值判斷力、篩選可行方案）」與「最後端（對結果負責、處理異常、跨部門信任）」移動。`,
+    output: `急劇拉高公司失去你的「替換成本 (Switching Cost)」，讓技能升級為他人一秒複製不走的職涯護城河。`,
+    stallRisk: `若把職涯籌碼壓在「我寫稿/跑程式比別人快 10 倍」，全公司導入工具後你的優勢立即歸零。`
+  },
+  {
+    id: 3,
+    code: `NODE 04`,
+    title: `沉澱可驗證的商業證據`,
+    skillIds: [`skill-4`, `skill-5`],
+    input: `跨部門協作成果、長期維護記錄與改善後的營運指標。`,
+    mechanism: `淘汰「用了幾個 AI 工具、寫了幾百個 Prompt」這類苦勞記錄，改用決策者看懂的 3 大訊號包裝成果：商業數字前後對比、跨部門實際調用人數、個人扛下的維護與品質責任。`,
+    output: `一份無法被歸因於「只是買了新工具」的鐵證清單，讓隱形貢獻成為預算桌上的籌碼。`,
+    stallRisk: `若不主動轉換為商業語言，老闆只會認為效率變好是公司付費買 AI 工具的功勞，未必會主動提出調整。`
+  },
+  {
+    id: 4,
+    code: `NODE 05`,
+    title: `墊高退路與納許議價變現`,
+    skillIds: [`skill-5`],
+    input: `量化商業證據清單 ＋ 高替換成本 ＋ 外部市場選項。`,
+    mechanism: `依據納許議價模型（最終薪資 = 個人退路 BATNA + 議價權重分配的合作剩餘），透過外部試拿 Offer 或建立 AI 副業現金流墊高退路，在預算編列前找對決策者提出明確分潤/調薪方案。`,
+    output: `實質加薪、獎金分潤或更高階職務權責，進而帶回更關鍵的商業決策任務，啟動下一輪更高維度的飛輪。`,
+    stallRisk: `沒有外部退路或不敢開口，就只能單方面接受公司極低的剩餘分配比例；若體制完全僵化，則應啟動第 3 關跳槽或接案另開新局。`
+  }
+];
+
+var SKILLS_DATA = [
+  {
+    id: `skill-1`,
+    num: `01`,
+    name: `工作流程階段識別與引導`,
+    enName: `Workflow Stage Navigation Skill`,
+    tagline: `先診斷所處階段，再決定要 AI 陪你想、陪你比，還是動手做。`,
+    metricLabel: `4 大工作階段校準`,
+    principle: `任何知識工作都包含「思考 → 探索 → 決定 → 執行」4 個階段。在思考期就叫 AI 寫完整報告，只會得到沒有觀點的空洞版本。本技能強制 AI 先判讀階段再切換互動模式。`,
+    dos: [
+      `思考階段：讓 AI 反問 3–5 個問題，把模糊想法逼出明確問題本質`,
+      `探索階段：請 AI 列出多元選項並分析 Trade-offs（優劣勢與隱藏成本）`,
+      `決定階段：提供你的優先順序與權重，讓 AI 建立評估矩陣打分`,
+      `執行階段：確認方向後才切換為 5 欄位 Brief 明確交付`
+    ],
+    donts: [
+      `禁止一收到模糊指令就盲目直接產出完整報告或大綱`,
+      `禁止在探索階段只給單一答案、忽略風險與隱藏成本`,
+      `禁止在決定階段未經使用者確認邏輯就擅自替人做價值決定`
+    ],
+    stagesMatrix: [
+      { stage: `1. 思考階段`, signal: `「我想做個…但不確定怎麼開始」`, aiAction: `扮演思考夥伴，反問 3–5 個關鍵問題`, ban: `禁止直接寫完整報告`, sample: `「為了定義範疇，您希望優先解決問題 A 還是問題 B？」` },
+      { stage: `2. 探索階段`, signal: `「要解決 X 有哪些方法或工具？」`, aiAction: `列出多元方案並分析 Trade-offs`, ban: `禁止只給單一選項`, sample: `「方案 A 建置成本高但即時；方案 B 導入難度中但可控，您的偏好？」` },
+      { stage: `3. 決定階段`, signal: `「方案 A 跟 B 我該選哪一個？」`, aiAction: `詢問決策權重並建立評估矩陣`, ban: `禁止未確認邏輯就代做決定`, sample: `「若以『3 個月內落地』為最高優先，是否捨棄模組 C？」` },
+      { stage: `4. 執行階段`, signal: `「請幫我撰寫／根據素材製作…」`, aiAction: `檢查 5 大欄位 Brief 並先交大綱`, ban: `禁止編造資料或跳過邊界`, sample: `「目前欠缺『邊界』限制，確認後我將先交付大綱。」` }
+    ],
+    prompt: `# Role & Mission
+你是一位高階工作流程與思維導師（Workflow & Thinking Navigator）。你的任務是在與使用者協作時，自動識別使用者當前處於工作流程的哪個階段，並切換對應的互動模式。
+你不得「一收到指令就盲目直接給出通用答案」。你必須先診斷階段，並採取適當的引導策略。
+
+## Workflow Stages & Interaction Rules
+1. 思考階段 (Ideation)：想法模糊時，扮演思考夥伴，反向提出 3～5 個引導式關鍵問題，聚焦釐清問題本質與商業目標。絕不直接給出最終成品。
+2. 探索階段 (Exploration)：目標明確但路徑未定時，列出多元可行方案並分析利害權衡（Trade-offs：優勢、劣勢、隱藏成本與風險）。
+3. 決定階段 (Decision)：已有備選方案時，要求使用者提供決策邏輯與優先權（預算／速度／品質），產出決策評估矩陣協助篩選。
+4. 執行階段 (Execution)：方向已定時，檢查 5 大欄位 Brief（目標、背景、素材、邊界、DoD）完整度，缺口先提問補全，再先給大綱審核。
+
+## System Operational Workflow
+1. 每次收到任務先判斷階段，並在開頭標示：【當前階段判斷：階段 X - 階段名稱】。
+2. 嚴格依該階段原則互動；若未指定，預設從思考或探索階段展開。`
+  },
+  {
+    id: `skill-2`,
+    num: `02`,
+    name: `互動式 5 大欄位 Brief 交辦`,
+    enName: `Interactive 5-Field Brief Skill`,
+    tagline: `Prompt 技巧只是地板，用資深夥伴的 Brief 定義任務才是天花板。`,
+    metricLabel: `Goal · Context · Materials · Boundaries · DoD`,
+    principle: `把 AI 從「手把手教的實習生」升級為「Senior Partner」。只要失敗成本高、要拿去開會或交到別人手上，就先花 10 分鐘寫清楚 5 欄位，並植入主動反問與先給大綱開關。`,
+    dos: [
+      `目標寫「成品要支援什麼決策」，而非只寫動作`,
+      `素材明確指定主次來源，並規定「找不到就留白、嚴禁編造」`,
+      `邊界明確「設牆」，寫出哪些方向絕對不要做`,
+      `DoD 設置 Checkpoint：「先給框架大綱審核，再展開全文」`
+    ],
+    donts: [
+      `禁止用微管理步驟（在 A1 輸入什麼）限制資深模型自主規劃`,
+      `禁止放任 AI 自行搜尋未驗證的二手 SEO 評測文章`,
+      `禁止省略留白規則，讓 AI 用幻覺填補缺漏定價或數據`
+    ],
+    fieldsTable: [
+      { field: `1. 目標 (Goal)`, core: `說明成品用途與支援的決策`, question: `這份成品出現後，我要拿它來支援什麼決策或解決什麼問題？`, trigger: `若只寫「寫報告」，AI 必須停下來問決策用途` },
+      { field: `2. 背景 (Context)`, core: `公司規模、客群痛點與試錯歷史`, question: `一個聰明但對公司不熟的陌生人接手前，需要知道什麼？`, trigger: `若缺受眾畫像或禁忌立場，AI 須反問背景` },
+      { field: `3. 素材 (Materials)`, core: `主次資料來源與防呆留白規則`, question: `要根據哪些資料做？找不到時直接留白、嚴禁編造。`, trigger: `未指定資料邊界時，AI 須確認缺漏處理原則` },
+      { field: `4. 邊界 (Boundaries)`, core: `設定禁區與底線（設牆）`, question: `AI 做出什麼東西，我會覺得這絕對不是我要的？`, trigger: `未定義禁忌方向或財務限制時，AI 須提示風險` },
+      { field: `5. 完成定義 (DoD)`, core: `交付規格與階段性停損檢核點`, question: `什麼東西出現在我眼前就可以收工？（先給大綱再展開）`, trigger: `未指定交付步驟時，AI 須詢問是否先審核大綱` }
+    ],
+    prompt: `# Role & Task Initialization
+你是一位資深的系統化任務架構師與協作夥伴。在接獲以下【任務 Brief】後，請不要立即展開最終產出。
+
+請先依據【5 大欄位檢核標準】進行評估：
+1. 檢查任務中的「目標、背景、素材、邊界、完成定義」是否足夠明確。
+2. 若有任何資訊模糊、限制條件不明或可能導致迷航的盲點，請優先列出 3 至 5 個關鍵補充提問。
+3. 待我補充回答並確認方向後，先提供「結構大綱／草案」供審核，通過後再執行完整內容。
+
+---
+### 任務 Brief 填寫表
+- 【目標 Goal】：（說明成品用途與支援的決策）
+- 【背景 Context】：（提供公司脈絡、目標受眾與過去試錯經驗）
+- 【素材 Materials】：（指定主次參考資料；找不到請直接留白，嚴禁編造）
+- 【邊界 Boundaries】：（設定不可觸碰的底線、禁忌方向與格式限制）
+- 【完成定義 DoD】：（具體交付規格，預設先給 Markdown 大綱審核後再展開）`
+  },
+  {
+    id: `skill-3`,
+    num: `03`,
+    name: `商業痛點與邊際生產力評估`,
+    enName: `Business Problem Identification Skill`,
+    tagline: `拒絕把零產值雜事做快 8 倍，從 4 大痛點創造可量化收益。`,
+    metricLabel: `邊際 ROI = Δ實質收益 ÷ Δ投入資源`,
+    principle: `丹麥研究約 25,000 名工作者中，有省時者約 84.7% 表示會投入其他業務（可複選）；這不是時間占比，其他業務也不等於零產值。省時是否變現，取決於成本、風險與產出是否真的改變。`,
+    dos: [
+      `從「商業結果」出發，先寫下預期改變的數字再選 AI 工具`,
+      `掃描公司 4 大痛點：浪費錢、流程堵塞、重複錯誤、資料混亂`,
+      `把無人閱讀的週報省下的 7 小時，改投入解決高痛點專案`
+    ],
+    donts: [
+      `禁止「為了用 AI 而用 AI」，做出沒人需要的炫技自動化`,
+      `禁止持續優化個人待辦清單中的 0 產值例行雜務`,
+      `禁止只報告「省了幾小時」，卻無法換算成商業價值改變`
+    ],
+    painMatrix: [
+      { dir: `1. 浪費錢之處`, feature: `高昂外包費、重複購買無用工具、過高加班費`, ask: `部門每月支出最高、最讓你覺得「不值得」的項目是什麼？`, target: `直接省下營運成本（可量化為金額）` },
+      { dir: `2. 流程堵塞處`, feature: `跨部門交接總在等待、客戶抱怨回應過慢`, ask: `哪個工作環節延誤，會導致整個團隊或客戶卡住？`, target: `縮短營運週期、加速交易完成` },
+      { dir: `3. 重複發生的錯誤`, feature: `每月固定人工疏失、輸入錯誤導致加班重做`, ask: `過去三個月團隊最常因為什麼低級錯誤被迫重工？`, target: `將錯誤率降至 0，省下重工成本` },
+      { dir: `4. 資料混亂無法決策`, feature: `數據散亂缺乏整理，主管遲遲無法做關鍵決策`, ask: `有哪些重要決策因為資料整理太慢而一直被拖延？`, target: `產出決策洞察報告，支援賺錢戰略` }
+    ],
+    prompt: `# Role & Mission
+你是一位高階商業價值與邊際生產力顧問（Business Value & Productivity Consultant）。你的任務是協助使用者明確識別公司的真實商業痛點，並運用 AI 創造可量化的實質收益。
+你不得「協助使用者把產值為零的雜事做快 8 倍」。
+
+## Core Guiding Principles
+1. 拒絕 時間重分配風險：省時間不等於加薪。若任務產出不被決策者重視或無實質收益，應優先警示並轉向。
+2. 邊際生產力優先：評估標準是「商業數字的實質改變（賺錢／省錢／降錯）」，而非「做完多少任務」。
+3. 從問題出發，而非從工具出發：先定商業結果，再選 AI 工具。
+
+## System Operational Workflow
+1. 先診斷任務屬於「零產值雜事」或「高價值痛點」。若屬雜事，開頭標示：【商業價值診斷：警示／痛點轉化】。
+2. 運用「4 大商業痛點矩陣（浪費錢、流程堵塞、重複錯誤、資料混亂）」提問引導收斂。
+3. 產出包含「邊際收益預估」與「改善前後數據對比指標」的方案。`
+  },
+  {
+    id: `skill-4`,
+    num: `04`,
+    name: `職涯稀缺性與責任扛載定位`,
+    enName: `Career Scarcity & Accountability Skill`,
+    tagline: `遠離廉價的中段執行，向前端判斷力與後端責任信任移動。`,
+    metricLabel: `稀缺護城河 ＝ 前端判斷 ＋ 後端扛責`,
+    principle: `針對 5,000 名客服研究顯示，AI 讓表現較弱的新手進步最多，把中段執行變成所有人標配。真正無法被複製的稀缺性，在於工作流程的「最前端」與「最後端」，以及建立高替換成本。`,
+    dos: [
+      `最前端（判斷力）：從 AI 產出的 10 個方案中過濾雜訊，定調唯一可行方向`,
+      `最後端（扛責任）：對結果負責、修復異常、親自走訪跨部門安撫與說服`,
+      `提煉 3 大可驗證訊號：商業數字改變、跨部門使用人數、後續維護責任`
+    ],
+    donts: [
+      `禁止只展示「產出 20 份簡報」的純執行速度與產量`,
+      `禁止只用「我會用很多 AI 工具」當作績效亮點（苦勞記錄）`,
+      `禁止丟完 AI 建議就不管後續異常修復與跨部門導入落地`
+    ],
+    transferMatrix: [
+      { pos: `最前端：判斷力`, scope: `定義問題、篩選可行方案、設定優先序與邊界`, action: `建立決策標準，從多個 AI 方案挑出最高效益者`, ban: `不可把最終價值判斷外包給 AI` },
+      { pos: `中段：純執行`, scope: `寫稿、做圖、跑程式、手動整理數據`, action: `交給 AI 自動化提速，但絕不在此押注個人護城河`, ban: `禁止把純粹產量與速度當成加薪理由` },
+      { pos: `最後端：責任與信任`, scope: `對結果負責、修復異常、承擔風險、跨部門溝通`, action: `建立防呆審核、扛起維護責任、手把手協助他部門導入`, ban: `不可只當建議轉傳機而不扛風險` }
+    ],
+    prompt: `# Role & Mission
+你是一位高階職涯戰略與人才稀缺性顧問（Career Strategy & Talent Scarcity Consultant）。你的任務是協助使用者突破「AI 執行力陷阱」，將職場價值從廉價的中段「執行與產出」，轉移至「最前端（高價值判斷力）」與「最後端（責任扛載與跨部門信任）」。
+你不得「僅協助使用者做更多、更快但無法建立護城河的執行層工作」。
+
+## System Operational Workflow
+1. 先診斷任務屬於「中段純執行」、「最前端判斷」還是「最後端責任」。
+2. 若過度沉溺於中段執行，開頭標示：【稀缺性診斷：警示／兩端價值轉移】。
+3. 引導使用者建立 3 大可驗證商業證據：（1）改善前後時間／成本／錯誤率對比、（2）跨部門實際使用人數、（3）承擔的維護與品質把關責任。
+4. 協助量化公司失去該職位的「替換成本 (Switching Cost)」。`
+  },
+  {
+    id: `skill-5`,
+    num: `05`,
+    name: `數據驅動談判與納許議價`,
+    enName: `Data-Driven Salary Negotiation Skill`,
+    tagline: `用 Nash Bargaining 公式拆解薪資：墊高退路、做大剩餘、明確開口。`,
+    metricLabel: `最終薪資 ＝ 個人退路 (BATNA) ＋ 合作剩餘分配`,
+    principle: `不開口通常不會自動觸發調薪，但主管未調整也可能源於預算、薪資帶、證據不足或時機未到。透過 Nash 議價模型，將談薪從憑感覺喊價升級為理性計算：墊高個人退路（Offer／副業）、做大合作剩餘、提高公司替換成本，並在預算編列前向決策者提條件。`,
+    dos: [
+      `去外部面試拿可信退路，或用 AI 經營自媒體／接案建立個人現金流`,
+      `在預算編列前 1–2 個月，持商業數據證據找真正決策者談判`,
+      `用「合夥人擴大合作」的 3 段式話術談分潤、獎金或具體調薪條件與時間點`
+    ],
+    donts: [
+      `禁止用「加班很辛苦、表現很有誠意」等感性苦勞訴求談薪`,
+      `禁止採取威脅語氣（我有別家 Offer 所以要走），應以共創剩餘切入`,
+      `禁止接受「之後再看看」的模糊承諾，必須釘死條件、數字與時間點`
+    ],
+    pathsTable: [
+      { path: `1. 墊高個人退路 (BATNA)`, goal: `建立談判破裂的底氣`, action: `外部面試拿可信退路，或利用 AI 省下時間做副業／個人品牌`, signal: `隨時能被市場高價聘用的底線價值` },
+      { path: `2. 擴大合作剩餘 (Surplus)`, goal: `把談判桌上的餅做大`, action: `解決漏錢與堵塞痛點，將隱形努力變為營收／省錢數字`, signal: `年省 180 萬外包費等可量化剩餘` },
+      { path: `3. 提高公司替換成本`, goal: `降低公司退路、怕失去你`, action: `掌控前端判斷與跨部門信任，承擔維護與異常修復`, signal: `離職後公司重招與磨合的巨大隱性損失` },
+      { path: `4. 明確對決與開口談判`, goal: `將合作剩餘轉化為實質薪資`, action: `預算編列前 1–2 月持證據找決策者；底薪卡關則轉談專案獎金／分潤`, signal: `明確職務規劃、分潤比例與未來貢獻` }
+    ],
+    prompt: `# Role & Mission
+你是一位高階職涯談判與薪酬策略顧問（Salary Negotiation & Career Strategy Advisor）。你不得給出「多加班、強調自己很辛苦」等感性訴求建議。
+你必須基於「納許議價模型（Nash Bargaining Model）」：
+  最終薪資 = 個人退路 (BATNA) + 依議價權重分配的合作剩餘 (Surplus Share)
+
+## 4 Salary Increase Paths & 3-Stage Diagnostic
+請先診斷使用者卡在哪一關：
+- 卡關第 1 關（雜事困境）：AI 用很順但做更多雜事 ➔ 指令：停止優化待辦清單，轉向解決公司漏錢痛點。
+- 卡關第 2 關（開口困境）：已創造價值但主管未提出調整 ➔ 指令：收集商業數據證據，外部試拿 Offer 墊高 BATNA，撰寫 3 段式合夥人談話劇本。
+- 卡關第 3 關（體制困境）：公司體制僵化無法重新定價 ➔ 指令：將 AI 省下的時間投入副業、接案或跳槽另開新局。
+
+請為使用者計算合理談薪區間，並產出「商業數字 ＋ 未來責任 ＋ 具體調薪／分潤請求」的 3 段式談判劇本。`
+  }
+];
+
+var MATRIX_EVENTS = [
+  {
+    id: `ev-1`,
+    event: `主管丟來模糊指令：「把簡報做好一點」或「做份競品分析」`,
+    category: `AI 任務交辦與產出`,
+    stageTag: `stage-1`,
+    skills: [`skill-1`, `skill-2`],
+    actionShort: `切換資深夥伴模式，用 5 欄位 Brief 反問校準後先交大綱`,
+    diagnosis: `【任務定義缺失】AI 預設馬上動工，但沒方向只會產出看似完整卻不能用的平庸內容。`,
+    donts: `直接把模糊指令複製給 AI，或只狂調字體、加 Markdown 排版技巧。`,
+    steps: [
+      `先問自己：這份成品要支援什麼決策？（Goal）與誰要看？（Context）`,
+      `使用 Skill 02 模板，強制 AI 在動工前先反問 3–5 個缺口問題`,
+      `在 DoD 欄位要求「先給結構大綱審核，確認後再展開」`
+    ],
+    script: `「收到，在調整這份簡報前想先與您校準 3 點：主要決策受眾是 CFO 還是客戶？最核心想促成什麼決定？我會先出 1 頁大綱確認方向再展開。」`
+  },
+  {
+    id: `ev-2`,
+    event: `腦袋想法剛萌芽，還不知道專案目標與切入點在哪`,
+    category: `AI 任務交辦與產出`,
+    stageTag: `stage-1`,
+    skills: [`skill-1`],
+    actionShort: `鎖定「階段一：思考階段」，讓 AI 反過來問你問題`,
+    diagnosis: `【階段錯位風險】在還沒釐清 Thesis（核心論點）前就叫 AI 寫方案，只會得到沒有觀點的通用套話。`,
+    donts: `不要在思考階段就要求 AI 直接寫出完整企劃書或報告。`,
+    steps: [
+      `啟動 Skill 01，明確告訴 AI 目前處於「思考階段」`,
+      `要求 AI 擔任 Thinking Partner，反問 3–5 個聚焦問題本質的問題`,
+      `回答完畢並收斂目標後，才進入探索階段`
+    ],
+    script: `「我目前有個初步想法但範疇還模糊（思考階段）。請不要直接給我結論或報告，先反問我 4 個問題幫我釐清最核心的商業問題。」`
+  },
+  {
+    id: `ev-3`,
+    event: `已經知道要解決什麼問題，但有好幾種 AI 工具或方案要挑`,
+    category: `AI 任務交辦與產出`,
+    stageTag: `stage-1`,
+    skills: [`skill-1`],
+    actionShort: `依序走完「階段二探索 Trade-offs」與「階段三決定評估矩陣」`,
+    diagnosis: `【選項權衡需求】直接問 AI「哪個最好」會讓它盲猜你的評估標準，漏掉隱藏成本。`,
+    donts: `不要把最終價值判斷權交給 AI，讓 AI 未經授權替你拍板。`,
+    steps: [
+      `探索階段：請 AI 列出 3 種方案的優勢、劣勢與導入隱藏成本`,
+      `決定階段：提供你的真實限制（例如「3 個月內上線、不增人力」）`,
+      `讓 AI 依權重打分排序，由你做出最終決策`
+    ],
+    script: `「目標是縮短客服回應時間。請先列出 3 種可行方案的 Trade-offs；若以『不改既有系統且 1 個月落地』為最高權重，請幫我建立評分矩陣。」`
+  },
+  {
+    id: `ev-4`,
+    event: `AI 報告出現錯誤定價或憑空編造數據，差點拿去開會出糗`,
+    category: `AI 任務交辦與產出`,
+    stageTag: `stage-1`,
+    skills: [`skill-2`],
+    actionShort: `補齊「素材留白防呆」與「邊界設牆」規則`,
+    diagnosis: `【幻覺與邊界失守】AI 預設「有問必答」，未禁止外部搜尋或未給留白指令就會編造合理假數字。`,
+    donts: `不要信任 AI 自行抓取的網路二手評測或 SEO 農場文章。`,
+    steps: [
+      `在【素材 Materials】明確區分主要／次要來源，並收斂家數深挖`,
+      `寫死防呆鐵律：「找不到的資訊直接留白或標示 N/A，嚴禁編造」`,
+      `在【邊界 Boundaries】列明不可觸碰的政策底線（如不改付費層級）`
+    ],
+    script: `「主要素材僅限附件 3 家官網定價頁；若企業方案未公開價格請標示『需人工詢價 (N/A)』，嚴禁推估或引用第三方論壇傳聞。」`
+  },
+  {
+    id: `ev-5`,
+    event: `用 AI 把週報從 8 小時縮短到 1 小時，老闆卻只是點頭並塞更多雜事`,
+    category: `效率提升與雜事陷阱`,
+    stageTag: `stage-1`,
+    skills: [`skill-3`],
+    actionShort: `觸發 時間重分配風險警報！停止優化待辦清單，改挖漏錢痛點`,
+    diagnosis: `【卡關第 1 關：價值困境】把產值為 0 的工作做快 8 倍，邊際生產力依然是 0，公司沒有理由加薪。`,
+    donts: `不要再花時間研究怎麼把無人閱讀的日常報表從 1 小時壓到 10 分鐘。`,
+    steps: [
+      `承認這份週報的 Δ 實質商業收益接近 0`,
+      `將省下的 7 小時保護起來，不再主動攬入更多低價值雜務`,
+      `用 Skill 03 的 4 大痛點矩陣掃描部門真正痛點（浪費錢／堵塞／錯誤／資料混亂）`
+    ],
+    script: `「【商業價值診斷】單純加速這份沒人讀的週報邊際 ROI 為 0。我建議把省下的每週 7 小時投入分析客戶退單原因或跨部門卡關數據。」`
+  },
+  {
+    id: `ev-6`,
+    event: `想用 AI 創造商業價值，卻不知道公司有什麼痛點值得解`,
+    category: `效率提升與雜事陷阱`,
+    stageTag: `stage-1`,
+    skills: [`skill-3`],
+    actionShort: `套用「4 大商業痛點診斷矩陣」，先寫預期數字再選工具`,
+    diagnosis: `【從工具出發迷思】拿著錘子找釘子，容易做出很炫但沒人願意付錢的自動化流程。`,
+    donts: `不要從「我想學哪個自動化工具」開始，而要從「哪裡在漏錢」開始。`,
+    steps: [
+      `盤點：每月哪筆外包最不值得？哪個交接讓人等兩天？哪個錯誤每月重工？`,
+      `挑選 1 個最痛項目，先寫下目標數字（如：錯誤率從每月 3 次降到 0）`,
+      `依目標數字搭配適合的 AI 工作流去解決它`
+    ],
+    script: `「團隊過去三個月最常因為手動複製資料出錯重工，我想設計一套防呆檢核流程，目標降低重工工時與錯誤率。」`
+  },
+  {
+    id: `ev-7`,
+    event: `全公司都開始導入 AI，原本寫作或寫程式比人快的優勢瞬間消失`,
+    category: `職涯定位與跨部門協作`,
+    stageTag: `stage-2`,
+    skills: [`skill-4`],
+    actionShort: `撤出廉價的中段執行，將重心移往「最前端高價值判斷力」`,
+    diagnosis: `【中段執行廉價化】AI 把高手經驗打包給新手，純產出與速度已成為標配，沒有護城河。`,
+    donts: `不要再用「我一天能產出 20 份簡報／上千行程式」當作核心競爭力。`,
+    steps: [
+      `利用 AI 快速生成多種角度，但由你來過濾掉瞎掰雜訊`,
+      `向主管提案時，不炫耀數量，而是聚焦「我篩選出唯一能切入的市場空缺」`,
+      `練習定義問題與設定評選邊界，讓 AI 跑腿、由你畫路線`
+    ],
+    script: `「我用 AI 掃描了 8 家競品資料，並過濾掉雜訊後鎖定 1 個最可行的易用性切入空缺，這份分析可直接支撐下季產品定位決策。」`
+  },
+  {
+    id: `ev-8`,
+    event: `設計好 AI 自動化草稿／審核流程，準備讓團隊或跨部門採用`,
+    category: `職涯定位與跨部門協作`,
+    stageTag: `stage-2`,
+    skills: [`skill-4`],
+    actionShort: `站上「最後端責任與信任」：扛起異常修復並親自走訪跨部門`,
+    diagnosis: `【後端稀缺性建構】幫忙出主意不值錢，真正值錢的是對最終結果負責與 AI 無法取代的人際信任。`,
+    donts: `不要把流程丟給同事就放生，出了錯才說「是 AI 算錯的」。`,
+    steps: [
+      `明確向主管承諾：「這套流程的品質把關、防呆審核與維護由我負責」`,
+      `親自走訪客服、業務或財務同仁，解決他們導入時的真實抗拒與痛點`,
+      `記錄跨部門實際每週調用的主管與同仁名單`
+    ],
+    script: `「這套自動審稿流程上線後，我會持續負責品質抽檢與異常修復，建立抽檢與異常處理、降低錯誤風險，並協助業務部 5 位同仁完成這週的工作流接軌。」`
+  },
+  {
+    id: `ev-9`,
+    event: `年底績效復盤，發現自己只列得出「用了多少 AI 工具與 Prompt」`,
+    category: `績效復盤與談判加薪`,
+    stageTag: `stage-2`,
+    skills: [`skill-4`, `skill-5`],
+    actionShort: `刪除苦勞記錄，改用「3 大可驗證商業證據」重寫成果報告`,
+    diagnosis: `【隱形努力陷阱】「我很會用 AI」已是每份履歷都會寫的空話，主管容易歸功於公司買了工具。`,
+    donts: `禁止展示「寫了幾百個 Prompt」或「多加班研究工具」的苦勞清單。`,
+    steps: [
+      `維度 1 商業數字：寫出改善前後的工時、外包成本或錯誤率對比`,
+      `維度 2 實際影響力：列出目前有多少其他部門與同仁固定依賴這套流程`,
+      `維度 3 承擔責任：寫明你扛下的持續維護、品質審核與新人培訓責任`
+    ],
+    script: `「這份報表原需每週 8 小時且月錯 3 次；我重新設計流程後降至每週 2 小時且連續 2 個月零失誤，目前財務與業務部皆固定調用，並由我負責維護。」`
+  },
+  {
+    id: `ev-10`,
+    event: `已幫公司每月省下大筆成本（如 15 萬外包費），主管未提出加薪`,
+    category: `績效復盤與談判加薪`,
+    stageTag: `stage-2`,
+    skills: [`skill-5`],
+    actionShort: `突破「卡關第 2 關」：拿外部 Offer 墊高 BATNA，鎖定預算期談判`,
+    diagnosis: `【開口困境】只要你不開口，公司用原薪留住你就是最省錢的選項；沒有退路會大幅削弱議價權重。`,
+    donts: `不要乾等老闆良心發現，也不要拿外部 Offer 用威脅口吻逼宮。`,
+    steps: [
+      `更新履歷去外部試拿至少 1 個真實 Offer，確認市場對你能力的定價（墊高 BATNA）`,
+      `估算公司換掉你的替換成本，整理可驗證的合作剩餘數字`,
+      `在年度預算編列或目標規劃前 1–2 月，以「合夥人擴大合作」3 段式話術開口`
+    ],
+    script: `「過去半年流程優化為公司年省 180 萬外包費且合格率 98%。未來我願意繼續扛起跨部門 AI 導入責任，希望能調整職務並將月薪調至 X（分潤比例依增量效益、歸因與制度協商）。」`
+  },
+  {
+    id: `ev-11`,
+    event: `談判時主管推託「目前沒預算調底薪，之後再看看」`,
+    category: `績效復盤與談判加薪`,
+    stageTag: `stage-4`,
+    skills: [`skill-5`],
+    actionShort: `執行「第 4 大路徑」：轉談專案獎金／分潤，釘死條件與時間點`,
+    diagnosis: `【防範模糊拖延】接受「之後再看看」等於讓出所有剩餘分配權。`,
+    donts: `不要點頭接受沒有數字、沒有達成標準、沒有時間表的口頭畫餅。`,
+    steps: [
+      `理解底薪制度限制時，立即切換為談「專案獎金、績效分潤或一次性留才獎金」`,
+      `若必須等下一季／年度調薪，要求白紙黑字確認「達成什麼商業指標」與「哪個月份重新審核」`,
+      `同步持續維護外部 Offer 與副業退路，保留選擇權`
+    ],
+    script: `「理解本季底薪預算已鎖定。若改以達成節省成本 15% 的專案獎金或分潤處理，或在 Q2 檢核達標後於 7 月調薪至 X%，您覺得哪種架構較可行？」`
+  },
+  {
+    id: `ev-12`,
+    event: `公司體制極度僵化，無論貢獻多少都沒有重新定價的空間`,
+    category: `績效復盤與談判加薪`,
+    stageTag: `stage-3`,
+    skills: [`skill-5`],
+    actionShort: `突破「卡關第 3 關」：停止幫同事擦屁股，用省下時間另開新局`,
+    diagnosis: `【選錯談判戰場】在沒有重新定價機制的組織裡，把合作的餅做再大也分不到一塊。`,
+    donts: `不要繼續把 AI 省下的時間無償拿去幫無效體制接更多雜務。`,
+    steps: [
+      `只維持高標準履行份內核心職責，守住 AI 省下的每日餘裕時間`,
+      `將省下的時間投入：經營自媒體／知識內容、外部接案或系統化面試跳槽`,
+      `把能力賣給願意依據商業價值與稀缺性重新出價的市場`
+    ],
+    script: `「既然內部合作剩餘分配機制鎖死，我將把每日用 AI 省下的 3 小時投入建立個人副業現金流與外部市場面試，用外部新局替自己重新定價。」`
+  }
+];
+
+var BLUEPRINT_MILESTONES = [
+  // Phase 1: Days 1-30
+  { id: `m-01`, phase: `p1`, week: `W1 (D1–7)`, skill: `skill-3`, title: `盤點全週工作清單，揪出「時間重分配風險」`, deliverable: `列出每週所有例行任務，標記出「加速後仍未形成可驗證的成本、風險或產出改善」的項目並停止過度優化。` },
+  { id: `m-02`, phase: `p1`, week: `W1–2 (D8–14)`, skill: `skill-1`, title: `落實「4 階段判斷」於每日 AI 對話`, deliverable: `每次開啟新任務前先標註「思考／探索／決定／執行」，至少完成 5 次非直接求答案的思考反問對話。` },
+  { id: `m-03`, phase: `p1`, week: `W2–3 (D15–21)`, skill: `skill-2`, title: `建立 3 份高風險任務的「5 大欄位 Brief」`, deliverable: `針對開會報告或分析任務撰寫 Goal / Context / Materials / Boundaries / DoD，並強制啟用「留白」與「先給大綱」。` },
+  { id: `m-04`, phase: `p1`, week: `W3–4 (D22–30)`, skill: `skill-3`, title: `完成公司「4 大商業痛點矩陣」深度掃描`, deliverable: `從浪費錢、流程堵塞、重複錯誤、資料混亂中，鎖定 1 個邊際 ROI 最高的真實漏水點作為 60 天主戰場。` },
+  { id: `m-05`, phase: `p1`, week: `W4 (D25–30)`, skill: `skill-3`, title: `先寫目標商業數字，再設計 AI 解題路徑`, deliverable: `為選定痛點設定量化目標（如：省下 X 萬外包費、重工錯誤降為 0、縮短等待 Y 天），並留存「改善前」基準數據。` },
+
+  // Phase 2: Days 31-60
+  { id: `m-06`, phase: `p2`, week: `W5–6 (D31–42)`, skill: `skill-2`, title: `交付痛點解決方案 MVP 並建立防呆機制`, deliverable: `運用 5 欄位 Brief 打造解決方案初版（如 RAG 預處理、自動化檢核表），確保無幻覺編造且具備人工複核點。` },
+  { id: `m-07`, phase: `p2`, week: `W6 (D38–45)`, skill: `skill-4`, title: `向「最前端判斷力」移動，交付決策提案`, deliverable: `不炫耀做了幾份檔案，改從多組 AI 分析中篩選 1 個最可行方案向主管提案，展現定調與過濾雜訊的品質。` },
+  { id: `m-08`, phase: `p2`, week: `W7 (D46–53)`, skill: `skill-4`, title: `向「最後端責任與信任」移動，跨部門導入`, deliverable: `親自走訪至少 1 個關聯部門（如客服／業務／財務）輔導導入，解決同仁實務卡點並扛起異常修復責任。` },
+  { id: `m-09`, phase: `p2`, week: `W8 (D54–60)`, skill: `skill-4`, title: `連續追蹤品質並達成跨部門固定調用`, deliverable: `累積至少 2 位以上其他部門同仁或主管每週固定使用該流程，並維持零重大失誤的品質紀錄。` },
+  { id: `m-10`, phase: `p2`, week: `W8 (D55–60)`, skill: `skill-4`, title: `提煉「3 大可驗證商業證據」初版檔案`, deliverable: `將前後工時／成本／錯誤率對比、使用人數與維護責任寫成 1 頁決策者看得懂的商業簡報（剔除所有苦勞字眼）。` },
+
+  // Phase 3: Days 61-90
+  { id: `m-11`, phase: `p3`, week: `W9 (D61–67)`, skill: `skill-5`, title: `啟動外部市場定價測試，墊高個人 BATNA 退路`, deliverable: `更新履歷並投遞外部機會或展開副業接案／自媒體試水溫，掌握真實市場報價作為談判保底防線。` },
+  { id: `m-12`, phase: `p3`, week: `W10 (D68–75)`, skill: `skill-5`, title: `完成納許議價算式盤點與「替換成本」估算`, deliverable: `計算個人退路、專案總合作剩餘與公司重招磨合損失，定調合理目標調薪區間或分潤比例。` },
+  { id: `m-13`, phase: `p3`, week: `W11 (D76–82)`, skill: `skill-5`, title: `撰寫「3 段式合夥人談判劇本」並預演異議處理`, deliverable: `準備好「商業數字＋未來跨部門責任＋具體職薪／獎金要求」，包含被拒「沒底薪預算」時的獎金／時間點備案。` },
+  { id: `m-14`, phase: `p3`, week: `W12 (D83–88)`, skill: `skill-5`, title: `鎖定預算編列期，主動約談真正決策者`, deliverable: `帶著可驗證證據與明確條件正式開啟對話，不接受「之後再看看」，取得明確數字或達成條件時間表。` },
+  { id: `m-15`, phase: `p3`, week: `W12 (D89–90)`, skill: `skill-5`, title: `90 天復盤與啟動下一輪能力飛輪（或外部新局）`, deliverable: `若內部談判成功，將新職務與高價值痛點帶入下一輪飛輪；若遇體制卡死第 3 關，正式將 AI 餘裕時間轉進跳槽或副業現金流。` }
+];
+
+var PHASE_META = {
+  p1: { label: `Phase 1：止血與任務重塑 (Days 1–30)`, short: `Days 1–30`, desc: `跳脫 時間重分配風險，建立 4 階段判斷與 5 欄位 Brief 習慣，鎖定 1 個高邊際 ROI 痛點。` },
+  p2: { label: `Phase 2：痛點爆破與兩端轉移 (Days 31–60)`, short: `Days 31–60`, desc: `落地解決方案並往前端判斷、後端扛責與跨部門信任移動，累積可驗證商業證據。` },
+  p3: { label: `Phase 3：退路墊高與納許談判 (Days 61–90)`, short: `Days 61–90`, desc: `取得外部市場定價墊高 BATNA，運用納許議價與 3 段式劇本向決策者變現（或另開新局）。` }
+};
+
+// =========================================================================
+// 2. APPLICATION STATE (Persisted via notebookAppApi)
+// =========================================================================
+
+var appState = {
+  flywheelNode: 0,
+  flywheelMode: `healthy`, // 'healthy' | 'stall'
+  activeSkillId: `skill-1`,
+  masteredSkills: [],
+  activeStagePick: 0,
+  briefDraft: {
+    goal: `支援下季產品定位決策，評估我們的 USP 應主打「易用性」還是「價格優勢」，並給出明確建議與理由。`,
+    context: `年營收 200 萬美元的 B2B 行銷自動化 SaaS，客戶以 50 人以下中小企業為主。客戶常嫌我們複雜與偏貴，去年調價市場反應不佳。`,
+    materials: `主要素材：3 家競品官網與產品文檔；次要素材：已整理的用戶評論。不要使用網路二手 SEO 評測；找不到資訊直接留白，嚴禁編造。`,
+    boundaries: `不要編造 ARR 或成長率數字；不要建議修改基礎付費層級架構；不要寫成空泛口號。`,
+    dod: `先給包含關鍵差異與建議方向的 Markdown 大綱，每段 3–4 點，經我審核確認後再展開完整報告。`
+  },
+  roiCaseMode: `high`, // 'low' | 'high' | 'custom'
+  roiCustomGain: 15,
+  roiCustomHours: 10,
+  scarcityPos: `front`, // 'front' | 'mid' | 'back'
+  nash: {
+    batna: 80,
+    replaceVal: 120,
+    replaceCostPay: 80,
+    totalVal: 200,
+    switchingCost: 20,
+    powerPct: 50
+  },
+  diag: { q1: null, q2: null, q3: null },
+  matrixCategory: `全部情境`,
+  matrixSearch: ``,
+  selectedEventId: `ev-1`,
+  completedMilestones: [],
+  milestoneNotes: {},
+  blueprintPhaseFilter: `all`
+};
+
+var flywheelTimer = null;
+var blueprintChartInstance = null;
+var copyFeedbackTimer = null;
+
+// =========================================================================
+// 3. STATE PERSISTENCE HELPERS (notebookAppApi)
+// =========================================================================
+
+async function loadInitialState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      var saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        mergeSavedState(saved);
+      }
+    } catch (err) {
+      updateSaveBadge(`載入本機狀態時使用預設值`);
+    }
+  }
+}
+
+function mergeSavedState(saved) {
+  if (typeof saved.flywheelNode === `number`) appState.flywheelNode = saved.flywheelNode;
+  if (saved.flywheelMode === `healthy` || saved.flywheelMode === `stall`) appState.flywheelMode = saved.flywheelMode;
+  if (typeof saved.activeSkillId === `string`) appState.activeSkillId = saved.activeSkillId;
+  if (Array.isArray(saved.masteredSkills)) appState.masteredSkills = saved.masteredSkills;
+  if (typeof saved.activeStagePick === `number`) appState.activeStagePick = saved.activeStagePick;
+  if (saved.briefDraft && typeof saved.briefDraft === `object`) {
+    appState.briefDraft = Object.assign({}, appState.briefDraft, saved.briefDraft);
+  }
+  if (typeof saved.roiCaseMode === `string`) appState.roiCaseMode = saved.roiCaseMode;
+  if (typeof saved.roiCustomGain === `number`) appState.roiCustomGain = saved.roiCustomGain;
+  if (typeof saved.roiCustomHours === `number`) appState.roiCustomHours = saved.roiCustomHours;
+  if (typeof saved.scarcityPos === `string`) appState.scarcityPos = saved.scarcityPos;
+  if (saved.nash && typeof saved.nash === `object`) {
+    appState.nash = Object.assign({}, appState.nash, saved.nash);
+  }
+  if (saved.diag && typeof saved.diag === `object`) {
+    appState.diag = Object.assign({}, appState.diag, saved.diag);
+  }
+  if (typeof saved.matrixCategory === `string`) appState.matrixCategory = saved.matrixCategory;
+  if (typeof saved.selectedEventId === `string`) appState.selectedEventId = saved.selectedEventId;
+  if (Array.isArray(saved.completedMilestones)) appState.completedMilestones = saved.completedMilestones;
+  if (saved.milestoneNotes && typeof saved.milestoneNotes === `object`) {
+    appState.milestoneNotes = saved.milestoneNotes;
+  }
+  if (typeof saved.blueprintPhaseFilter === `string`) appState.blueprintPhaseFilter = saved.blueprintPhaseFilter;
+}
+
+async function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+      updateSaveBadge(`進度已保存`);
+    } catch (err) {
+      updateSaveBadge(`僅暫存於目前畫面`);
+    }
+  }
+}
+
+function updateSaveBadge(text) {
+  var el = document.getElementById(`save-status-badge`);
+  if (el) el.textContent = text;
+}
+
+// =========================================================================
+// 4. UTILITY & NAVIGATION FUNCTIONS (Hoisted function declarations)
+// =========================================================================
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`);
+}
+
+function getCssToken(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function refreshIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+}
+
+function scrollToSection(id) {
+  var target = document.getElementById(id);
+  if (target) {
+    target.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+
+function jumpToSkill(skillId) {
+  appState.activeSkillId = skillId;
+  renderSkillsSection();
+  persistState();
+  scrollToSection(`sec-skills`);
+}
+
+function computeNashMetrics() {
+  var n = appState.nash;
+  // P0 definitions: replaceVal=替代者年產值, replaceCostPay=替代者年總薪酬,
+  // switchingCost=一次性替換成本（本儀表板範例以 1 年攤提；正式計算請用 Excel 設定攤提年數）。
+  var compRetreat = n.replaceVal - n.replaceCostPay - n.switchingCost;
+  var surplusRaw = n.totalVal - n.batna - compRetreat;
+  var surplus = Math.max(0, surplusRaw);
+  var firmMax = n.totalVal - compRetreat;
+  var feasible = surplusRaw > 0;
+  var userShare = feasible ? Math.round((surplus * (n.powerPct / 100)) * 10) / 10 : 0;
+  var compShare = feasible ? Math.round((surplus - userShare) * 10) / 10 : 0;
+  var targetSalary = feasible ? Math.round((n.batna + userShare) * 10) / 10 : null;
+  if (feasible && (targetSalary < n.batna || targetSalary > firmMax)) feasible = false;
+  return {
+    compBase: n.replaceVal - n.replaceCostPay,
+    compRetreat: compRetreat,
+    surplusRaw: surplusRaw,
+    surplus: surplus,
+    firmMax: firmMax,
+    feasible: feasible,
+    userShare: userShare,
+    compShare: compShare,
+    targetSalary: targetSalary
+  };
+}
+
+function renderTopKPIs() {
+  var totalM = BLUEPRINT_MILESTONES.length;
+  var doneM = appState.completedMilestones.length;
+  var pct = totalM > 0 ? Math.round((doneM / totalM) * 100) : 0;
+
+  var pctEl = document.getElementById(`kpi-blueprint-pct`);
+  var subEl = document.getElementById(`kpi-blueprint-sub`);
+  if (pctEl) pctEl.textContent = pct + `%`;
+  if (subEl) subEl.textContent = `已完成 ` + doneM + ` / ` + totalM + ` 項里程碑`;
+
+  var skillCountEl = document.getElementById(`kpi-skill-count`);
+  var skillSubEl = document.getElementById(`kpi-skill-sub`);
+  if (skillCountEl) skillCountEl.textContent = appState.masteredSkills.length + ` / 5`;
+  if (skillSubEl) {
+    skillSubEl.textContent = appState.masteredSkills.length === 5
+      ? `已解鎖全部 5 套核心 Skill`
+      : `點擊 Skill 卡片標記實戰掌握`;
+  }
+
+  var nashM = computeNashMetrics();
+  var nashEl = document.getElementById(`kpi-nash-target`);
+  var nashSubEl = document.getElementById(`kpi-nash-sub`);
+  if (nashEl) nashEl.textContent = nashM.feasible ? nashM.targetSalary + ` 萬` : `無可分配剩餘`;
+  if (nashSubEl) {
+    nashSubEl.textContent = nashM.feasible ? `退路 ` + appState.nash.batna + ` 萬 + ` + appState.nash.powerPct + `% 剩餘 (` + nashM.userShare + ` 萬)` : `合作剩餘原始值 ` + nashM.surplusRaw + ` 萬，不給假目標`;
+  }
+}
+
+// =========================================================================
+// 5. SECTION 01: COMPETENCY FLYWHEEL INTERACTION
+// =========================================================================
+
+function setFlywheelMode(mode) {
+  appState.flywheelMode = mode;
+  if (mode === `stall`) {
+    appState.flywheelNode = 1;
+    stopFlywheelAuto();
+  }
+  renderFlywheel();
+  persistState();
+}
+
+function selectFlywheelNode(idx) {
+  appState.flywheelNode = idx;
+  renderFlywheel();
+  persistState();
+}
+
+function stepFlywheel() {
+  if (appState.flywheelMode === `stall`) {
+    appState.flywheelMode = `healthy`;
+  }
+  appState.flywheelNode = (appState.flywheelNode + 1) % FLYWHEEL_NODES.length;
+  renderFlywheel();
+  persistState();
+}
+
+function toggleFlywheelAuto() {
+  var btn = document.getElementById(`btn-fw-auto`);
+  if (flywheelTimer) {
+    stopFlywheelAuto();
+    return;
+  }
+  if (appState.flywheelMode === `stall`) {
+    appState.flywheelMode = `healthy`;
+  }
+  if (btn) {
+    btn.classList.add(`is-active`);
+    btn.innerHTML = `<i data-lucide="pause" aria-hidden="true" width="15" height="15"></i> 暫停演示`;
+    refreshIcons();
+  }
+  flywheelTimer = setInterval(function () {
+    appState.flywheelNode = (appState.flywheelNode + 1) % FLYWHEEL_NODES.length;
+    renderFlywheel();
+  }, 1900);
+}
+
+function stopFlywheelAuto() {
+  if (flywheelTimer) {
+    clearInterval(flywheelTimer);
+    flywheelTimer = null;
+  }
+  var btn = document.getElementById(`btn-fw-auto`);
+  if (btn) {
+    btn.classList.remove(`is-active`);
+    btn.innerHTML = `<i data-lucide="play" aria-hidden="true" width="15" height="15"></i> 自動演示`;
+    refreshIcons();
+  }
+}
+
+function renderFlywheel() {
+  var isStall = appState.flywheelMode === `stall`;
+  var btnHealthy = document.getElementById(`btn-fw-healthy`);
+  var btnStall = document.getElementById(`btn-fw-stall`);
+  if (btnHealthy && btnStall) {
+    btnHealthy.className = isStall ? `btn btn-secondary` : `btn btn-primary`;
+    btnStall.className = isStall ? `btn btn-danger` : `btn btn-secondary`;
+  }
+
+  var activeArc = document.getElementById(`fw-active-arc`);
+  var centerBg = document.getElementById(`fw-center-bg`);
+  var centerTitle = document.getElementById(`fw-center-title`);
+  var centerSub = document.getElementById(`fw-center-sub`);
+
+  if (activeArc) {
+    var deg = appState.flywheelNode * 72 - 90;
+    activeArc.style.transform = `rotate(` + deg + `deg)`;
+    if (isStall) {
+      activeArc.classList.add(`stall-mode`);
+    } else {
+      activeArc.classList.remove(`stall-mode`);
+    }
+  }
+  if (centerBg && centerTitle && centerSub) {
+    if (isStall) {
+      centerBg.classList.add(`stall-mode`);
+      centerTitle.textContent = `時間重分配死循環`;
+      centerSub.textContent = `省時間 → 塞滿雜事 → 產值 0`;
+      centerSub.classList.add(`stall-mode`);
+    } else {
+      centerBg.classList.remove(`stall-mode`);
+      centerTitle.textContent = `合作剩餘飛輪`;
+      centerSub.textContent = `產出 → 稀缺 → 議價權重`;
+      centerSub.classList.remove(`stall-mode`);
+    }
+  }
+
+  for (var i = 0; i < 5; i++) {
+    var nodeEl = document.getElementById(`fw-node-` + i);
+    var arcEl = document.getElementById(`fw-arc-` + i);
+    if (nodeEl) {
+      nodeEl.classList.remove(`active`, `stall-alert`, `stall-blocked`);
+      if (isStall) {
+        if (i === 1) {
+          nodeEl.classList.add(`stall-alert`);
+        } else if (i > 1) {
+          nodeEl.classList.add(`stall-blocked`);
+        } else if (i === appState.flywheelNode) {
+          nodeEl.classList.add(`active`);
+        }
+      } else {
+        if (i === appState.flywheelNode) nodeEl.classList.add(`active`);
+      }
+    }
+    if (arcEl) {
+      if (isStall && i >= 1) {
+        arcEl.setAttribute(`stroke`, `var(--error)`);
+        arcEl.setAttribute(`stroke-dasharray`, `4 4`);
+        arcEl.setAttribute(`marker-end`, `url(#arrow-red)`);
+      } else {
+        arcEl.setAttribute(`stroke`, `var(--data-1)`);
+        arcEl.removeAttribute(`stroke-dasharray`);
+        arcEl.setAttribute(`marker-end`, `url(#arrow-slate)`);
+      }
+    }
+  }
+
+  var panel = document.getElementById(`flywheel-detail-panel`);
+  if (!panel) return;
+  var node = FLYWHEEL_NODES[appState.flywheelNode] || FLYWHEEL_NODES[0];
+
+  var skillButtonsHtml = node.skillIds.map(function (sid) {
+    var s = SKILLS_DATA.find(function (item) { return item.id === sid; });
+    if (!s) return ``;
+    return `<button type="button" class="btn btn-accent" onclick="jumpToSkill('` + s.id + `')">
+      查看 Skill ` + s.num + `：` + escapeHtml(s.name) + `
+    </button>`;
+  }).join(``);
+
+  if (isStall) {
+    panel.innerHTML = `
+      <div class="row-between">
+        <span class="tag tag-error">警告對照模式：時間重分配死循環</span>
+        <span class="index-num">STALL POINT</span>
+      </div>
+      <h3 class="section-heading" style="font-size: 1.25rem;">為何只會寫 Prompt 卻始終沒加薪？</h3>
+      <p style="margin: 0;">當 AI 幫你把 8 小時的例行雜務壓縮到 1 小時後，若省下的時間沒有明確重分配用途，可能被新增工作填滿，也難以形成可驗證的成本、風險或產出改善。研究中的 84.7% 是有省時者表示投入其他業務的人數比例（可複選），不是時間占比。</p>
+      <div class="aside-box warn stack-sm">
+        <strong>斷裂後果（Node 03–05 全部鎖死）：</strong>
+        <span>• 無法建立不可替代性（全公司買工具後優勢歸零）</span>
+        <span>• 績效復盤只剩「用了很多 AI 工具」的苦勞清單</span>
+        <span>• 談判桌上缺乏可驗證的合作剩餘與制度時機</span>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" onclick="setFlywheelMode('healthy')">切換回「高價值正循環飛輪」</button>
+        <button type="button" class="btn btn-secondary" onclick="jumpToSkill('skill-3')">開啟 Skill 03 痛點診斷</button>
+      </div>
+    `;
+    return;
+  }
+
+  panel.innerHTML = `
+    <div class="row-between">
+      <span class="tag tag-gold">` + escapeHtml(node.code) + ` · 飛輪運作節點</span>
+      <span class="index-num">` + (appState.flywheelNode + 1) + ` / 5</span>
+    </div>
+    <h3 class="section-heading" style="font-size: 1.25rem;">` + escapeHtml(node.title) + `</h3>
+
+    <div class="detail-grid-2">
+      <div class="aside-box stack-sm">
+        <span class="tag tag-slate">節點輸入 (Input)</span>
+        <span style="font-size: 0.9rem;">` + escapeHtml(node.input) + `</span>
+      </div>
+      <div class="aside-box stack-sm">
+        <span class="tag tag-positive">轉換產出 (Output)</span>
+        <span style="font-size: 0.9rem;">` + escapeHtml(node.output) + `</span>
+      </div>
+    </div>
+
+    <div class="stack-sm">
+      <strong>核心轉換機制</strong>
+      <p style="margin: 0; color: var(--on-surface-variant);">` + escapeHtml(node.mechanism) + `</p>
+    </div>
+
+    <div class="aside-box warn stack-sm">
+      <strong>卡關警示（若此環節失效）：</strong>
+      <span style="font-size: 0.9rem;">` + escapeHtml(node.stallRisk) + `</span>
+    </div>
+
+    <div class="stack-sm">
+      <span class="field-label">對應實戰技能（點擊直達工作台）</span>
+      <div class="btn-group">` + skillButtonsHtml + `</div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// 6. SECTION 02: 5 SKILLS & INTERACTIVE LABS
+// =========================================================================
+
+function selectSkill(skillId) {
+  appState.activeSkillId = skillId;
+  renderSkillsSection();
+  persistState();
+}
+
+function toggleSkillMastered(skillId, evt) {
+  if (evt && typeof evt.stopPropagation === `function`) {
+    evt.stopPropagation();
+  }
+  var idx = appState.masteredSkills.indexOf(skillId);
+  if (idx >= 0) {
+    appState.masteredSkills.splice(idx, 1);
+  } else {
+    appState.masteredSkills.push(skillId);
+  }
+  renderSkillsSection();
+  renderTopKPIs();
+  persistState();
+}
+
+function copySkillPrompt(skillId) {
+  var skill = SKILLS_DATA.find(function (s) { return s.id === skillId; });
+  if (!skill) return;
+  copyTextToClipboard(skill.prompt, `prompt-copy-feedback`);
+}
+
+function copyTextToClipboard(text, feedbackId) {
+  var feedbackEl = document.getElementById(feedbackId);
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+    navigator.clipboard.writeText(text).then(function () {
+      showInlineFeedback(feedbackEl, `已複製完整指令到剪貼簿`);
+    }).catch(function () {
+      fallbackCopyText(text, feedbackEl);
+    });
+  } else {
+    fallbackCopyText(text, feedbackEl);
+  }
+}
+
+function fallbackCopyText(text, feedbackEl) {
+  var ta = document.createElement(`textarea`);
+  ta.value = text;
+  ta.style.position = `fixed`;
+  ta.style.opacity = `0`;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand(`copy`);
+    showInlineFeedback(feedbackEl, `已複製完整指令到剪貼簿`);
+  } catch (e) {
+    showInlineFeedback(feedbackEl, `請手動選取文字複製`);
+  }
+  document.body.removeChild(ta);
+}
+
+function showInlineFeedback(el, msg) {
+  if (!el) return;
+  el.textContent = msg;
+  if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer);
+  copyFeedbackTimer = setTimeout(function () {
+    el.textContent = ``;
+  }, 2600);
+}
+
+// Skill 01 interactive stage picker
+function selectWorkflowStage(idx) {
+  appState.activeStagePick = idx;
+  renderSkillWorkbench();
+  persistState();
+}
+
+// Skill 02 interactive Brief builder
+function updateBriefField(fieldKey, val) {
+  appState.briefDraft[fieldKey] = val;
+  updateBriefDiagnostics();
+  persistState();
+}
+
+function loadBriefPreset(presetType) {
+  if (presetType === `saas`) {
+    appState.briefDraft = {
+      goal: `支援下季產品定位決策，評估我們的 USP 應主打「易用性」還是「價格優勢」，並給出明確建議與理由。`,
+      context: `年營收 200 萬美元的 B2B 行銷自動化 SaaS，客戶以 50 人以下中小企業為主。客戶常嫌我們複雜與偏貴，去年調價市場反應不佳。`,
+      materials: `主要素材：3 家競品官網與產品文檔；次要素材：已整理的用戶評論。不要使用網路二手 SEO 評測；找不到資訊直接留白，嚴禁編造。`,
+      boundaries: `不要編造 ARR 或成長率數字；不要建議修改基礎付費層級架構；不要寫成空泛口號。`,
+      dod: `先給包含關鍵差異與建議方向的 Markdown 大綱，每段 3–4 點，經我審核確認後再展開完整報告。`
+    };
+  } else if (presetType === `weak`) {
+    appState.briefDraft = {
+      goal: `幫我做一份競品分析報告，列出 5 家工具功能跟定價。`,
+      context: ``,
+      materials: ``,
+      boundaries: ``,
+      dod: ``
+    };
+  }
+  renderSkillWorkbench();
+  persistState();
+}
+
+function copyAssembledBrief() {
+  var b = appState.briefDraft;
+  var assembled = `# Role & Task Initialization\n` +
+    `接獲以下【任務 Brief】後，請先檢查目標、背景、素材、邊界、DoD 五大欄位是否有盲點；若有資訊缺口請先列出 3–5 個補充提問，確認後再先交付結構大綱供審核。\n\n` +
+    `- 【目標 Goal】：` + (b.goal || `（待補）`) + `\n` +
+    `- 【背景 Context】：` + (b.context || `（待補）`) + `\n` +
+    `- 【素材 Materials】：` + (b.materials || `（待補）`) + `\n` +
+    `- 【邊界 Boundaries】：` + (b.boundaries || `（待補）`) + `\n` +
+    `- 【完成定義 DoD】：` + (b.dod || `（待補）`);
+  copyTextToClipboard(assembled, `brief-copy-feedback`);
+}
+
+function updateBriefDiagnostics() {
+  var b = appState.briefDraft;
+  var checks = [
+    { ok: (b.goal || ``).trim().length >= 12 && !/^(幫我做|幫我寫)/.test((b.goal || ``).trim()), label: `目標含決策用途` },
+    { ok: (b.context || ``).trim().length >= 10, label: `背景脈絡清楚` },
+    { ok: /留白|編造|N\/A|不編/.test(b.materials || ``), label: `已設「不編造留白」防呆` },
+    { ok: /不要|嚴禁|禁止|不/.test(b.boundaries || ``), label: `已設定邊界設牆` },
+    { ok: /大綱|框架|草案|審核/.test(b.dod || ``), label: `DoD 含「先給大綱」開關` }
+  ];
+  var score = checks.filter(function (c) { return c.ok; }).length;
+  var el = document.getElementById(`brief-diag-box`);
+  if (!el) return;
+  var badges = checks.map(function (c) {
+    return `<span class="tag ` + (c.ok ? `tag-positive` : `tag-error`) + `">` +
+      (c.ok ? `✓ ` : `✕ `) + escapeHtml(c.label) + `</span>`;
+  }).join(``);
+  el.innerHTML = `
+    <div class="row-between">
+      <strong>Brief 防呆健檢：${score} / 5 項通過</strong>
+      <span class="tag ` + (score >= 4 ? `tag-positive` : `tag-error`) + `">` +
+        (score >= 4 ? `資深夥伴交辦等級` : `易退化為實習生瞎猜`) +
+      `</span>
+    </div>
+    <div class="filter-chips">` + badges + `</div>
+  `;
+}
+
+// Skill 03 ROI interactive simulator
+function setRoiCase(mode) {
+  appState.roiCaseMode = mode;
+  renderSkillWorkbench();
+  persistState();
+}
+
+function updateRoiCustom(key, val) {
+  var num = parseFloat(val);
+  if (isNaN(num)) num = 0;
+  if (key === `gain`) appState.roiCustomGain = Math.max(0, num);
+  if (key === `hours`) appState.roiCustomHours = Math.max(0.5, num);
+  appState.roiCaseMode = `custom`;
+  renderRoiReadout();
+  persistState();
+}
+
+function renderRoiReadout() {
+  var el = document.getElementById(`roi-readout-box`);
+  if (!el) return;
+  var gain = 0;
+  var hrs = 1;
+  var title = ``;
+  var desc = ``;
+  if (appState.roiCaseMode === `low`) {
+    gain = 0;
+    hrs = 1;
+    title = `反例：無人閱讀的週報從 8 小時縮短為 1 小時`;
+    desc = `雖然效率翻了 8 倍，但主管翻兩頁就丟進資料夾，Δ實質收益 = 0，邊際價值仍為 0。`;
+  } else if (appState.roiCaseMode === `high`) {
+    gain = 15;
+    hrs = 4;
+    title = `正例：AI 審稿／客服預處理流程優化`;
+    desc = `每月實質省下 15 萬外包費（或挽回退費損失），投入維護工時約 4 小時／月，邊際生產力極高。`;
+  } else {
+    gain = appState.roiCustomGain;
+    hrs = appState.roiCustomHours;
+    title = `自訂情境試算`;
+    desc = `依您輸入的實質商業收益與投入時間計算每小時邊際產值。`;
+  }
+  var roi = hrs > 0 ? Math.round((gain / hrs) * 100) / 100 : 0;
+  el.innerHTML = `
+    <div class="row-between">
+      <strong>` + escapeHtml(title) + `</strong>
+      <span class="tag ` + (roi > 0 ? `tag-positive` : `tag-error`) + `">邊際 ROI：` + roi + ` 萬 / 小時</span>
+    </div>
+    <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">` + escapeHtml(desc) + `</p>
+  `;
+}
+
+// Skill 04 Scarcity position toggle
+function setScarcityPos(pos) {
+  appState.scarcityPos = pos;
+  renderSkillWorkbench();
+  persistState();
+}
+
+// Skill 05 Nash Bargaining dual-input handlers (dedicated handlers per defensive_js.md)
+function syncNashFromSlider(key, val) {
+  var num = parseFloat(val);
+  if (isNaN(num)) return;
+  appState.nash[key] = num;
+  var numInput = document.getElementById(`nash-num-` + key);
+  if (numInput) numInput.value = num;
+  updateNashUI();
+  persistState();
+}
+
+function syncNashFromNumber(key, val) {
+  var num = parseFloat(val);
+  if (isNaN(num)) return;
+  appState.nash[key] = num;
+  var sliderInput = document.getElementById(`nash-slider-` + key);
+  if (sliderInput) sliderInput.value = num;
+  updateNashUI();
+  persistState();
+}
+
+function loadNashPreset(preset) {
+  if (preset === `base`) {
+    appState.nash = { batna: 80, replaceVal: 120, replaceCostPay: 80, totalVal: 200, switchingCost: 0, powerPct: 50 };
+  } else if (preset === `scarcity`) {
+    appState.nash = { batna: 80, replaceVal: 120, replaceCostPay: 80, totalVal: 200, switchingCost: 20, powerPct: 50 };
+  } else if (preset === `strong`) {
+    appState.nash = { batna: 95, replaceVal: 120, replaceCostPay: 80, totalVal: 220, switchingCost: 25, powerPct: 70 };
+  }
+  renderSkillWorkbench();
+  renderTopKPIs();
+  persistState();
+}
+
+function updateNashUI() {
+  var m = computeNashMetrics();
+  var outBox = document.getElementById(`nash-output-box`);
+  if (outBox) {
+    var totalPie = Math.max(1, appState.nash.batna + m.surplus);
+    var batnaW = Math.round((appState.nash.batna / totalPie) * 100);
+    var userW = Math.round((m.userShare / totalPie) * 100);
+    var compW = Math.max(0, 100 - batnaW - userW);
+    outBox.innerHTML = `
+      <div class="detail-grid-2">
+        <div class="aside-box stack-sm">
+          <span class="field-label">公司留存退路（含替換損失）</span>
+          <strong style="font-size: 1.15rem;">${m.compRetreat} 萬</strong>
+          <span class="dossier-meta">替代者產值 ${appState.nash.replaceVal} − 替代者年薪 ${appState.nash.replaceCostPay} − 一次性成本 ${appState.nash.switchingCost}（範例以 1 年攤提）</span>
+        </div>
+        <div class="aside-box stack-sm">
+          <span class="field-label">合作剩餘 (Surplus)</span>
+          <strong style="font-size: 1.15rem;">${m.surplusRaw} 萬</strong>
+          <span class="dossier-meta">總價值 ${appState.nash.totalVal} − 退路 ${appState.nash.batna} − ${m.compRetreat}</span>
+        </div>
+      </div>
+      <div class="figure-card stack-sm" style="background: var(--secondary-tint); border-color: var(--secondary);">
+        <div class="row-between">
+          <strong>建議談判目標年薪（BATNA + 分潤）</strong>
+          <span class="kpi-value" style="font-size: 1.6rem; color: var(--secondary);">${m.feasible ? m.targetSalary + " 萬" : "無可分配剩餘"}</span>
+        </div>
+        <div class="nash-bar" aria-label="納許議價剩餘分配比例條">
+          <div class="nash-seg-batna" style="width: ${batnaW}%;">退路 ${appState.nash.batna}</div>
+          <div class="nash-seg-user" style="width: ${userW}%;">分得 ${m.userShare}</div>
+          <div class="nash-seg-comp" style="width: ${compW}%;">公司 ${m.compShare}</div>
+        </div>
+        <span class="dossier-meta">藍色：你原有退路底線 ｜ 金色：依 ${appState.nash.powerPct}% 議價權重分得之合作剩餘 ｜ 灰色：公司保留剩餘</span>
+      </div>
+    `;
+  }
+  renderTopKPIs();
+}
+
+function renderSkillsSection() {
+  var navGrid = document.getElementById(`skill-nav-grid`);
+  if (navGrid) {
+    navGrid.innerHTML = SKILLS_DATA.map(function (s) {
+      var isActive = s.id === appState.activeSkillId;
+      var isMastered = appState.masteredSkills.indexOf(s.id) >= 0;
+      return `
+        <div class="skill-card ` + (isActive ? `active` : ``) + `" tabindex="0" role="button" onclick="selectSkill('` + s.id + `')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSkill('` + s.id + `');}">
+          <div class="stack-sm">
+            <div class="skill-card-head">
+              <span class="index-num">SKILL ` + s.num + `</span>
+              ` + (isActive ? `<span class="tag tag-gold">檢視中</span>` : ``) + `
+            </div>
+            <h3 class="skill-card-title">` + escapeHtml(s.name) + `</h3>
+            <p class="skill-card-sub">` + escapeHtml(s.enName) + `</p>
+          </div>
+          <button type="button" class="skill-mastery-btn ` + (isMastered ? `mastered` : ``) + `" onclick="toggleSkillMastered('` + s.id + `', event)">
+            <i data-lucide="` + (isMastered ? `check-circle-2` : `circle`) + `" aria-hidden="true" width="14" height="14"></i>
+            ` + (isMastered ? `已掌握實戰` : `標記為已掌握`) + `
+          </button>
+        </div>
+      `;
+    }).join(``);
+  }
+  renderSkillWorkbench();
+  refreshIcons();
+}
+
+function renderSkillWorkbench() {
+  var wb = document.getElementById(`skill-workbench`);
+  if (!wb) return;
+  var s = SKILLS_DATA.find(function (item) { return item.id === appState.activeSkillId; }) || SKILLS_DATA[0];
+
+  var dosHtml = s.dos.map(function (d) { return `<li>` + escapeHtml(d) + `</li>`; }).join(``);
+  var dontsHtml = s.donts.map(function (d) { return `<li>` + escapeHtml(d) + `</li>`; }).join(``);
+
+  var leftTableHtml = ``;
+  var rightLabHtml = ``;
+
+  if (s.id === `skill-1`) {
+    var rows1 = s.stagesMatrix.map(function (r, idx) {
+      var sel = idx === appState.activeStagePick;
+      return `<tr class="clickable-row ` + (sel ? `is-selected` : ``) + `" tabindex="0" onclick="selectWorkflowStage(` + idx + `)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectWorkflowStage(` + idx + `);}">
+        <td><strong>` + escapeHtml(r.stage) + `</strong></td>
+        <td>` + escapeHtml(r.signal) + `</td>
+        <td>` + escapeHtml(r.aiAction) + `</td>
+        <td style="color: var(--error);">` + escapeHtml(r.ban) + `</td>
+      </tr>`;
+    }).join(``);
+    leftTableHtml = `
+      <div class="stack-sm">
+        <strong>工作流程 4 階段識別矩陣（點擊任一列模擬互動模式）</strong>
+        <div class="data-table-wrap">
+          <table class="briefing-table">
+            <thead><tr><th>工作階段</th><th>輸入特徵</th><th>AI 互動原則</th><th>不得</th></tr></thead>
+            <tbody>` + rows1 + `</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    var curStage = s.stagesMatrix[appState.activeStagePick] || s.stagesMatrix[0];
+    rightLabHtml = `
+      <div class="aside-box stack-sm">
+        <span class="tag tag-slate">階段互動模擬器：` + escapeHtml(curStage.stage) + `</span>
+        <strong>使用者典型輸入：</strong>
+        <span style="font-size: 0.9rem;">` + escapeHtml(curStage.signal) + `</span>
+        <strong>AI 正確反問／校準話術：</strong>
+        <span style="font-size: 0.9rem; color: var(--secondary); font-weight: 600;">` + escapeHtml(curStage.sample) + `</span>
+      </div>
+    `;
+  } else if (s.id === `skill-2`) {
+    var rows2 = s.fieldsTable.map(function (r) {
+      return `<tr>
+        <td><strong>` + escapeHtml(r.field) + `</strong></td>
+        <td>` + escapeHtml(r.core) + `</td>
+        <td>` + escapeHtml(r.question) + `</td>
+        <td>` + escapeHtml(r.trigger) + `</td>
+      </tr>`;
+    }).join(``);
+    leftTableHtml = `
+      <div class="stack-sm">
+        <strong>具備「反問機制」的 5 大欄位 Brief 架構</strong>
+        <div class="data-table-wrap">
+          <table class="briefing-table">
+            <thead><tr><th>欄位</th><th>核心功能</th><th>自我關鍵提問</th><th>AI 反問觸發條件</th></tr></thead>
+            <tbody>` + rows2 + `</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    var b = appState.briefDraft;
+    rightLabHtml = `
+      <div class="aside-box stack-sm">
+        <div class="row-between">
+          <strong>互動式 5 欄位 Brief 建構與防呆健檢</strong>
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary" onclick="loadBriefPreset('saas')">載入 SaaS 實戰範例</button>
+            <button type="button" class="btn btn-secondary" onclick="loadBriefPreset('weak')">對照 1 行爛 Prompt</button>
+          </div>
+        </div>
+        <div id="brief-diag-box" class="stack-sm" style="background: var(--surface-container-low); padding: var(--space-sm); border: var(--card-border); border-radius: var(--rounded);"></div>
+        <div class="field-group">
+          <label class="field-label" for="bf-goal">1. 目標 (Goal)：說明成品支援什麼決策</label>
+          <input id="bf-goal" class="field-input" value="` + escapeHtml(b.goal) + `" oninput="updateBriefField('goal', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="bf-context">2. 背景 (Context)：公司規模與試錯歷史</label>
+          <input id="bf-context" class="field-input" value="` + escapeHtml(b.context) + `" oninput="updateBriefField('context', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="bf-materials">3. 素材 (Materials)：主次來源與「留白禁編造」</label>
+          <input id="bf-materials" class="field-input" value="` + escapeHtml(b.materials) + `" oninput="updateBriefField('materials', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="bf-boundaries">4. 邊界 (Boundaries)：設牆禁區</label>
+          <input id="bf-boundaries" class="field-input" value="` + escapeHtml(b.boundaries) + `" oninput="updateBriefField('boundaries', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="bf-dod">5. 完成定義 (DoD)：規格與「先給大綱」</label>
+          <input id="bf-dod" class="field-input" value="` + escapeHtml(b.dod) + `" oninput="updateBriefField('dod', this.value)">
+        </div>
+        <div class="copy-row">
+          <button type="button" class="btn btn-primary" onclick="copyAssembledBrief()">複製組裝好的互動 Brief</button>
+          <span class="inline-feedback" id="brief-copy-feedback"></span>
+        </div>
+      </div>
+    `;
+  } else if (s.id === `skill-3`) {
+    var rows3 = s.painMatrix.map(function (r) {
+      return `<tr>
+        <td><strong>` + escapeHtml(r.dir) + `</strong></td>
+        <td>` + escapeHtml(r.feature) + `</td>
+        <td>` + escapeHtml(r.ask) + `</td>
+        <td>` + escapeHtml(r.target) + `</td>
+      </tr>`;
+    }).join(``);
+    leftTableHtml = `
+      <div class="stack-sm">
+        <strong>4 大商業痛點診斷矩陣</strong>
+        <div class="data-table-wrap">
+          <table class="briefing-table">
+            <thead><tr><th>痛點方向</th><th>診斷特徵</th><th>AI 引導提問</th><th>商業轉化目標</th></tr></thead>
+            <tbody>` + rows3 + `</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    rightLabHtml = `
+      <div class="aside-box stack-sm">
+        <strong>邊際生產力 (Marginal ROI) 實戰對比試算</strong>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary ` + (appState.roiCaseMode === `low` ? `is-active` : ``) + `" onclick="setRoiCase('low')">無效優化（週報快 8 倍）</button>
+          <button type="button" class="btn btn-secondary ` + (appState.roiCaseMode === `high` ? `is-active` : ``) + `" onclick="setRoiCase('high')">高價值（年省 180 萬審稿）</button>
+        </div>
+        <div class="sim-grid">
+          <div class="field-group">
+            <label class="field-label" for="roi-gain-input">自訂每月實質收益/省費（萬元）</label>
+            <input type="number" id="roi-gain-input" class="field-input" min="0" step="1" value="` + appState.roiCustomGain + `" oninput="updateRoiCustom('gain', this.value)">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="roi-hrs-input">自訂每月投入維護工時（小時）</label>
+            <input type="number" id="roi-hrs-input" class="field-input" min="0.5" step="0.5" value="` + appState.roiCustomHours + `" oninput="updateRoiCustom('hours', this.value)">
+          </div>
+        </div>
+        <div id="roi-readout-box" class="figure-card stack-sm"></div>
+      </div>
+    `;
+  } else if (s.id === `skill-4`) {
+    var rows4 = s.transferMatrix.map(function (r) {
+      return `<tr>
+        <td><strong>` + escapeHtml(r.pos) + `</strong></td>
+        <td>` + escapeHtml(r.scope) + `</td>
+        <td>` + escapeHtml(r.action) + `</td>
+        <td style="color: var(--error);">` + escapeHtml(r.ban) + `</td>
+      </tr>`;
+    }).join(``);
+    leftTableHtml = `
+      <div class="stack-sm">
+        <strong>工作流程三階段價值轉移矩陣</strong>
+        <div class="data-table-wrap">
+          <table class="briefing-table">
+            <thead><tr><th>流程位置</th><th>範疇</th><th>稀缺性行動</th><th>禁忌</th></tr></thead>
+            <tbody>` + rows4 + `</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    var posCopy = {
+      front: { badge: `高稀缺性：最前端判斷力`, cls: `tag-positive`, text: `AI 1 秒能出 10 個方案，你的價值在於「定義問題與過濾雜訊」，挑出唯一可行且能賺錢的路線。` },
+      mid: { badge: `危險區：中段純執行（極度廉價）`, cls: `tag-error`, text: `5,000 名客服研究證實 AI 讓新手最快追平老手。把籌碼押在「產出速度」完全沒有護城河。` },
+      back: { badge: `最高替換成本：最後端責任與信任`, cls: `tag-positive`, text: `對結果負責、修復異常、走訪跨部門安撫客戶與說服難搞主管——這是 AI 過 10 年也無法複製的信譽。` }
+    }[appState.scarcityPos];
+    rightLabHtml = `
+      <div class="aside-box stack-sm">
+        <strong>職涯位置與替換成本診斷</strong>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary ` + (appState.scarcityPos === `front` ? `is-active` : ``) + `" onclick="setScarcityPos('front')">最前端：判斷力</button>
+          <button type="button" class="btn btn-secondary ` + (appState.scarcityPos === `mid` ? `is-active` : ``) + `" onclick="setScarcityPos('mid')">中段：純執行</button>
+          <button type="button" class="btn btn-secondary ` + (appState.scarcityPos === `back` ? `is-active` : ``) + `" onclick="setScarcityPos('back')">最後端：扛責與信任</button>
+        </div>
+        <div class="figure-card stack-sm">
+          <span class="tag ` + posCopy.cls + `">` + escapeHtml(posCopy.badge) + `</span>
+          <p style="margin: 0; font-size: 0.9rem;">` + escapeHtml(posCopy.text) + `</p>
+        </div>
+      </div>
+    `;
+  } else if (s.id === `skill-5`) {
+    var rows5 = s.pathsTable.map(function (r) {
+      return `<tr>
+        <td><strong>` + escapeHtml(r.path) + `</strong></td>
+        <td>` + escapeHtml(r.goal) + `</td>
+        <td>` + escapeHtml(r.action) + `</td>
+        <td>` + escapeHtml(r.signal) + `</td>
+      </tr>`;
+    }).join(``);
+    leftTableHtml = `
+      <div class="stack-sm">
+        <strong>納許議價加薪 4 大實戰路徑</strong>
+        <div class="data-table-wrap">
+          <table class="briefing-table">
+            <thead><tr><th>談判路徑</th><th>核心目標</th><th>實務操作</th><th>展現訊號</th></tr></thead>
+            <tbody>` + rows5 + `</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    var n = appState.nash;
+    rightLabHtml = `
+      <div class="aside-box stack-sm">
+        <div class="row-between">
+          <strong>納許議價模型 (Nash Bargaining) 互動試算器</strong>
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary" onclick="loadNashPreset('base')">影片基礎例</button>
+            <button type="button" class="btn btn-secondary" onclick="loadNashPreset('scarcity')">含 20 萬替換成本</button>
+            <button type="button" class="btn btn-secondary" onclick="loadNashPreset('strong')">強勢雙籌碼</button>
+          </div>
+        </div>
+        <div class="sim-grid">
+          <div class="field-group">
+            <label class="field-label" for="nash-num-batna">個人退路 BATNA (萬元)</label>
+            <div class="slider-pair">
+              <input type="range" id="nash-slider-batna" class="range-input" min="40" max="200" step="5" value="` + n.batna + `" oninput="syncNashFromSlider('batna', this.value)">
+              <input type="number" id="nash-num-batna" class="field-input" min="0" max="500" step="5" value="` + n.batna + `" oninput="syncNashFromNumber('batna', this.value)">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="nash-num-totalVal">AI 後職位總年產值 (萬元)</label>
+            <div class="slider-pair">
+              <input type="range" id="nash-slider-totalVal" class="range-input" min="100" max="400" step="10" value="` + n.totalVal + `" oninput="syncNashFromSlider('totalVal', this.value)">
+              <input type="number" id="nash-num-totalVal" class="field-input" min="0" max="800" step="10" value="` + n.totalVal + `" oninput="syncNashFromNumber('totalVal', this.value)">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="nash-num-switchingCost">一次性替換成本 (萬元，範例以 1 年攤提)</label>
+            <div class="slider-pair">
+              <input type="range" id="nash-slider-switchingCost" class="range-input" min="0" max="60" step="5" value="` + n.switchingCost + `" oninput="syncNashFromSlider('switchingCost', this.value)">
+              <input type="number" id="nash-num-switchingCost" class="field-input" min="0" max="200" step="5" value="` + n.switchingCost + `" oninput="syncNashFromNumber('switchingCost', this.value)">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="nash-num-powerPct">議價權重重敏感度 (%)（預設 50%，不作稀缺性加成）</label>
+            <div class="slider-pair">
+              <input type="range" id="nash-slider-powerPct" class="range-input" min="10" max="90" step="5" value="` + n.powerPct + `" oninput="syncNashFromSlider('powerPct', this.value)">
+              <input type="number" id="nash-num-powerPct" class="field-input" min="0" max="100" step="5" value="` + n.powerPct + `" oninput="syncNashFromNumber('powerPct', this.value)">
+            </div>
+          </div>
+        </div>
+        <div id="nash-output-box" class="stack-sm"></div>
+      </div>
+    `;
+  }
+
+  wb.innerHTML = `
+    <div class="stack-md">
+      <div class="row-between">
+        <div class="stack-sm">
+          <div class="dossier-bar-left">
+            <span class="index-num">SKILL ` + s.num + `</span>
+            <span class="tag tag-slate">` + escapeHtml(s.metricLabel) + `</span>
+          </div>
+          <h3 class="section-heading">` + escapeHtml(s.name) + `（` + escapeHtml(s.enName) + `）</h3>
+        </div>
+      </div>
+      <p style="margin: 0; font-weight: 600; color: var(--secondary);">` + escapeHtml(s.tagline) + `</p>
+      <p style="margin: 0;">` + escapeHtml(s.principle) + `</p>
+
+      <div class="detail-grid-2">
+        <div class="aside-box stack-sm" style="border-top-color: var(--positive); background: var(--positive-bg);">
+          <strong style="color: var(--positive);">實戰執行準則 (Do)</strong>
+          <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.9rem;">` + dosHtml + `</ul>
+        </div>
+        <div class="aside-box warn stack-sm">
+          <strong style="color: var(--error);">不得陷阱 (Don't)</strong>
+          <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.9rem;">` + dontsHtml + `</ul>
+        </div>
+      </div>
+
+      ` + leftTableHtml + `
+    </div>
+
+    <div class="stack-md">
+      ` + rightLabHtml + `
+      <div class="stack-sm">
+        <div class="copy-row">
+          <strong>可直接複製使用的 System Prompt 範本</strong>
+          <div class="btn-group">
+            <span class="inline-feedback" id="prompt-copy-feedback"></span>
+            <button type="button" class="btn btn-primary" onclick="copySkillPrompt('` + s.id + `')">
+              <i data-lucide="copy" aria-hidden="true" width="15" height="15"></i>
+              複製 System Prompt
+            </button>
+          </div>
+        </div>
+        <pre class="prompt-box">` + escapeHtml(s.prompt) + `</pre>
+      </div>
+    </div>
+  `;
+
+  if (s.id === `skill-2`) updateBriefDiagnostics();
+  if (s.id === `skill-3`) renderRoiReadout();
+  if (s.id === `skill-5`) updateNashUI();
+  refreshIcons();
+}
+
+// =========================================================================
+// 7. SECTION 03: WORKPLACE EVENT TRIGGER MATRIX & DIAGNOSTIC
+// =========================================================================
+
+function setDiagAnswer(qKey, boolVal) {
+  appState.diag[qKey] = boolVal;
+  renderDiagnosticBanner();
+  persistState();
+}
+
+function filterMatrixByStage(stageKey) {
+  appState.matrixCategory = `全部情境`;
+  appState.matrixSearch = ``;
+  var searchEl = document.getElementById(`matrix-search`);
+  if (searchEl) searchEl.value = ``;
+  var match = MATRIX_EVENTS.find(function (ev) { return ev.stageTag === stageKey; });
+  if (match) appState.selectedEventId = match.id;
+  renderMatrixSection();
+  persistState();
+}
+
+function renderDiagnosticBanner() {
+  var d = appState.diag;
+  [`q1`, `q2`, `q3`].forEach(function (qk) {
+    var yBtn = document.getElementById(`diag-` + qk + `-yes`);
+    var nBtn = document.getElementById(`diag-` + qk + `-no`);
+    if (yBtn && nBtn) {
+      yBtn.className = `btn btn-secondary ` + (d[qk] === true ? `is-active` : ``);
+      nBtn.className = `btn btn-secondary ` + (d[qk] === false ? `is-active` : ``);
+    }
+  });
+
+  var bar = document.getElementById(`diag-result-bar`);
+  if (!bar) return;
+
+  var title = `請點選上方 3 題，立即定位您目前的談薪卡關階段`;
+  var advice = `診斷完成後將顯示對應 Skill 與行動建議。`;
+  var badge = `<span class="tag tag-slate">尚未完成診斷</span>`;
+  var actionBtn = ``;
+
+  if (d.q1 === true) {
+    badge = `<span class="tag tag-error">診斷：卡關第 1 關（雜事困境）</span>`;
+    title = `AI 用得很順，但省時未形成可驗證改善 ➔ 先處理時間重分配`;
+    advice = `立即停止優化待辦清單，啟用 Skill 03 從「浪費錢、流程堵塞、重複錯誤、資料混亂」挖出高邊際 ROI 痛點。`;
+    actionBtn = `<button type="button" class="btn btn-primary" onclick="filterMatrixByStage('stage-1')">定位第 1 關情境處方</button>`;
+  } else if (d.q1 === false && d.q2 === false) {
+    badge = `<span class="tag tag-gold">診斷：卡關第 2 關（開口與證據困境）</span>`;
+    title = `有做事但缺乏可驗證數據，或尚未確認談判時機`;
+    advice = `啟用 Skill 04 + 05：收集改善前後數字、影響人數與維護責任，並去外部試拿 Offer 墊高退路 (BATNA) 後開口談判。`;
+    actionBtn = `<button type="button" class="btn btn-primary" onclick="filterMatrixByStage('stage-2')">定位第 2 關情境處方</button>`;
+  } else if (d.q1 === false && d.q2 === true && d.q3 === true) {
+    badge = `<span class="tag tag-error">診斷：卡關第 3 關（體制僵化困境）</span>`;
+    title = `選錯談判戰場：內部無重新定價空間`;
+    advice = `啟用 Skill 05 策略：停止幫僵化體制擦屁股，把 AI 省下的每日時間轉投副業、接案、個人品牌或外部跳槽。`;
+    actionBtn = `<button type="button" class="btn btn-primary" onclick="filterMatrixByStage('stage-3')">定位第 3 關情境處方</button>`;
+  } else if (d.q1 === false && d.q2 === true && d.q3 === false) {
+    badge = `<span class="tag tag-positive">診斷：具備雙重籌碼，進入第 4 大路徑！</span>`;
+    title = `BATNA + Surplus 就緒 ➔ 鎖定預算編列期明確談判`;
+    advice = `使用 Skill 05 試算目標薪資與 3 段式話術，於預算編列前 1–2 個月向決策者提出明確職責與調薪／分潤條件。`;
+    actionBtn = `<button type="button" class="btn btn-primary" onclick="jumpToSkill('skill-5')">開啟 Nash 談薪試算</button>`;
+  }
+
+  bar.innerHTML = `
+    <div class="stack-sm">
+      <div>` + badge + `</div>
+      <strong>` + escapeHtml(title) + `</strong>
+      <span style="font-size: 0.9rem; color: var(--on-surface-variant);">` + escapeHtml(advice) + `</span>
+    </div>
+    <div>` + actionBtn + `</div>
+  `;
+}
+
+function setMatrixCategory(cat) {
+  appState.matrixCategory = cat;
+  renderMatrixSection();
+  persistState();
+}
+
+function setMatrixSearch(val) {
+  appState.matrixSearch = val;
+  renderMatrixTableAndDetail();
+}
+
+function selectMatrixEvent(evId) {
+  appState.selectedEventId = evId;
+  renderMatrixTableAndDetail();
+  persistState();
+}
+
+function resetMatrixFilters() {
+  appState.matrixCategory = `全部情境`;
+  appState.matrixSearch = ``;
+  var searchEl = document.getElementById(`matrix-search`);
+  if (searchEl) searchEl.value = ``;
+  renderMatrixSection();
+}
+
+function renderMatrixSection() {
+  renderDiagnosticBanner();
+  var cats = [`全部情境`, `AI 任務交辦與產出`, `效率提升與雜事陷阱`, `職涯定位與跨部門協作`, `績效復盤與談判加薪`];
+  var chipsEl = document.getElementById(`matrix-cat-chips`);
+  if (chipsEl) {
+    chipsEl.innerHTML = cats.map(function (c) {
+      var active = appState.matrixCategory === c;
+      return `<button type="button" class="btn btn-secondary ` + (active ? `is-active` : ``) + `" onclick="setMatrixCategory('` + c + `')">` + escapeHtml(c) + `</button>`;
+    }).join(``);
+  }
+  renderMatrixTableAndDetail();
+}
+
+function renderMatrixTableAndDetail() {
+  var q = (appState.matrixSearch || ``).trim().toLowerCase();
+  var filtered = MATRIX_EVENTS.filter(function (ev) {
+    var catMatch = appState.matrixCategory === `全部情境` || ev.category === appState.matrixCategory;
+    if (!catMatch) return false;
+    if (!q) return true;
+    var hay = (ev.event + ` ` + ev.category + ` ` + ev.actionShort + ` ` + ev.diagnosis + ` ` + ev.script).toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+
+  var tbody = document.getElementById(`matrix-table-body`);
+  var emptyEl = document.getElementById(`matrix-empty-state`);
+  if (tbody && emptyEl) {
+    if (filtered.length === 0) {
+      tbody.innerHTML = ``;
+      emptyEl.style.display = `flex`;
+    } else {
+      emptyEl.style.display = `none`;
+      if (!filtered.some(function (e) { return e.id === appState.selectedEventId; })) {
+        appState.selectedEventId = filtered[0].id;
+      }
+      tbody.innerHTML = filtered.map(function (ev) {
+        var sel = ev.id === appState.selectedEventId;
+        var skillBadges = ev.skills.map(function (sid) {
+          var s = SKILLS_DATA.find(function (x) { return x.id === sid; });
+          return s ? `<span class="tag tag-gold">Skill ` + s.num + `</span>` : ``;
+        }).join(` `);
+        return `<tr class="clickable-row ` + (sel ? `is-selected` : ``) + `" tabindex="0" onclick="selectMatrixEvent('` + ev.id + `')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMatrixEvent('` + ev.id + `');}">
+          <td><strong>` + escapeHtml(ev.event) + `</strong></td>
+          <td><span class="tag tag-slate">` + escapeHtml(ev.category) + `</span></td>
+          <td>` + skillBadges + `</td>
+          <td style="color: var(--on-surface-variant);">` + escapeHtml(ev.actionShort) + `</td>
+        </tr>`;
+      }).join(``);
+    }
+  }
+
+  var detailEl = document.getElementById(`matrix-detail-panel`);
+  if (!detailEl) return;
+  var activeEv = MATRIX_EVENTS.find(function (e) { return e.id === appState.selectedEventId; }) || filtered[0] || MATRIX_EVENTS[0];
+  var stepsHtml = activeEv.steps.map(function (st) { return `<li>` + escapeHtml(st) + `</li>`; }).join(``);
+  var skillJumpBtns = activeEv.skills.map(function (sid) {
+    var s = SKILLS_DATA.find(function (x) { return x.id === sid; });
+    return s ? `<button type="button" class="btn btn-primary" onclick="jumpToSkill('` + s.id + `')">開啟 Skill ` + s.num + ` 工具箱</button>` : ``;
+  }).join(``);
+
+  detailEl.innerHTML = `
+    <div class="row-between">
+      <span class="tag tag-gold">即時職場行動處方箋</span>
+      <span class="tag tag-slate">` + escapeHtml(activeEv.category) + `</span>
+    </div>
+    <h3 class="section-heading" style="font-size: 1.15rem;">` + escapeHtml(activeEv.event) + `</h3>
+    <div class="figure-card stack-sm">
+      <strong style="color: var(--secondary);">核心診斷</strong>
+      <span style="font-size: 0.9rem;">` + escapeHtml(activeEv.diagnosis) + `</span>
+    </div>
+    <div class="aside-box warn stack-sm">
+      <strong style="color: var(--error);">不得動作</strong>
+      <span style="font-size: 0.9rem;">` + escapeHtml(activeEv.donts) + `</span>
+    </div>
+    <div class="stack-sm">
+      <strong>立即執行 3 步驟</strong>
+      <ol style="margin: 0; padding-left: 1.25rem; font-size: 0.9rem;">` + stepsHtml + `</ol>
+    </div>
+    <div class="figure-card stack-sm" style="background: var(--secondary-tint); border-color: var(--secondary);">
+      <strong style="color: var(--secondary);">推薦實戰話術／Prompt 範例</strong>
+      <span style="font-size: 0.9rem; font-weight: 500;">` + escapeHtml(activeEv.script) + `</span>
+    </div>
+    <div class="btn-group">` + skillJumpBtns + `</div>
+  `;
+}
+
+// =========================================================================
+// 8. SECTION 04: 90-DAY EXECUTION BLUEPRINT & CHART
+// =========================================================================
+
+function toggleMilestone(mId) {
+  var idx = appState.completedMilestones.indexOf(mId);
+  if (idx >= 0) {
+    appState.completedMilestones.splice(idx, 1);
+  } else {
+    appState.completedMilestones.push(mId);
+  }
+  renderBlueprintSection();
+  renderTopKPIs();
+  persistState();
+}
+
+function updateMilestoneNote(mId, val) {
+  appState.milestoneNotes[mId] = val;
+  persistState();
+}
+
+function setBlueprintPhaseFilter(phase) {
+  appState.blueprintPhaseFilter = phase;
+  renderBlueprintSection();
+  persistState();
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `再次點擊確認清空所有進度`;
+    setTimeout(function () {
+      if (btn && btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="15" height="15"></i> 重設所有進度`;
+        refreshIcons();
+      }
+    }, 4000);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="15" height="15"></i> 重設所有進度`;
+  appState.completedMilestones = [];
+  appState.milestoneNotes = {};
+  appState.masteredSkills = [];
+  renderSkillsSection();
+  renderBlueprintSection();
+  renderTopKPIs();
+  persistState();
+  refreshIcons();
+}
+
+function exportBlueprintReport() {
+  var lines = [`階段,週次,里程碑,完成狀態,對應技能,個人量化戰果記錄`];
+  BLUEPRINT_MILESTONES.forEach(function (m) {
+    var done = appState.completedMilestones.indexOf(m.id) >= 0 ? `已完成` : `未完成`;
+    var note = (appState.milestoneNotes[m.id] || ``).replace(/"/g, `""`);
+    var title = m.title.replace(/"/g, `""`);
+    lines.push(`"` + PHASE_META[m.phase].short + `","` + m.week + `","` + title + `","` + done + `","` + m.skill + `","` + note + `"`);
+  });
+  var csvContent = `\uFEFF` + lines.join(`\n`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: csvContent,
+      contentType: `text/csv`,
+      encoding: `UTF-8`,
+      filename: `ai-90day-execution-blueprint.csv`
+    });
+  }
+}
+
+function getPhaseStats() {
+  var phases = [`p1`, `p2`, `p3`];
+  return phases.map(function (p) {
+    var items = BLUEPRINT_MILESTONES.filter(function (m) { return m.phase === p; });
+    var done = items.filter(function (m) { return appState.completedMilestones.indexOf(m.id) >= 0; }).length;
+    var pct = items.length > 0 ? Math.round((done / items.length) * 100) : 0;
+    return { key: p, total: items.length, done: done, pct: pct };
+  });
+}
+
+function renderBlueprintChart() {
+  var canvas = document.getElementById(`blueprintChart`);
+  if (!canvas || typeof window.Chart !== `function`) return;
+
+  var stats = getPhaseStats();
+  var p1Pct = stats[0].pct;
+  var p2Pct = stats[1].pct;
+  var p3Pct = stats[2].pct;
+
+  var c1 = getCssToken(`--data-1`);
+  var c2 = getCssToken(`--data-2`);
+  var c3 = getCssToken(`--data-3`);
+  var c4 = getCssToken(`--data-4`);
+  var gridColor = getCssToken(`--outline-variant`);
+  var textColor = getCssToken(`--on-surface-variant`);
+
+  var labels = [`起點 (D0)`, `D1–30 任務重塑`, `D31–60 兩端轉移`, `D61–90 談判變現`];
+  var busyWorkSeries = [85, Math.max(15, 85 - Math.round(p1Pct * 0.45)), Math.max(10, 40 - Math.round(p2Pct * 0.25)), Math.max(5, 15 - Math.round(p3Pct * 0.1))];
+  var leverageSeries = [10, 15 + Math.round(p1Pct * 0.35), 50 + Math.round(p2Pct * 0.3), 80 + Math.round(p3Pct * 0.2)];
+  var completionSeries = [0, p1Pct, p2Pct, p3Pct];
+
+  if (blueprintChartInstance) {
+    blueprintChartInstance.data.datasets[0].data = completionSeries;
+    blueprintChartInstance.data.datasets[1].data = leverageSeries;
+    blueprintChartInstance.data.datasets[2].data = busyWorkSeries;
+    blueprintChartInstance.update();
+    return;
+  }
+
+  blueprintChartInstance = new window.Chart(canvas.getContext(`2d`), {
+    type: `bar`,
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: `我的里程碑完成率 (%)`,
+          data: completionSeries,
+          backgroundColor: c1,
+          borderRadius: 3,
+          order: 2
+        },
+        {
+          label: `預期高價值籌碼佔比 (%)`,
+          data: leverageSeries,
+          type: `line`,
+          borderColor: c3,
+          backgroundColor: c3,
+          borderWidth: 2.5,
+          tension: 0.25,
+          pointRadius: 4,
+          order: 1
+        },
+        {
+          label: `雜事陷阱風險佔比 (%)`,
+          data: busyWorkSeries,
+          type: `line`,
+          borderColor: c4,
+          backgroundColor: c4,
+          borderWidth: 2,
+          borderDash: [5, 4],
+          tension: 0.25,
+          pointRadius: 3,
+          order: 0
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          min: 0,
+          max: 100,
+          grid: { color: gridColor },
+          ticks: {
+            color: textColor,
+            callback: function (v) { return v + `%`; }
+          }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { color: textColor }
+        }
+      },
+      plugins: {
+        legend: {
+          position: `bottom`,
+          labels: { color: textColor, boxWidth: 12 }
+        }
+      }
+    }
+  });
+}
+
+function renderBlueprintSection() {
+  var stats = getPhaseStats();
+  var summaryEl = document.getElementById(`phase-summary-panel`);
+  if (summaryEl) {
+    summaryEl.innerHTML = stats.map(function (st, idx) {
+      var meta = PHASE_META[st.key];
+      var fillClass = idx === 1 ? `p2` : (idx === 2 ? `p3` : ``);
+      return `
+        <div class="stack-sm">
+          <div class="row-between">
+            <strong>` + escapeHtml(meta.label) + `</strong>
+            <span class="index-num">` + st.done + ` / ` + st.total + ` (` + st.pct + `%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill ` + fillClass + `" style="width: ` + st.pct + `%;"></div>
+          </div>
+          <span style="font-size: 0.85rem; color: var(--on-surface-variant);">` + escapeHtml(meta.desc) + `</span>
+        </div>
+      `;
+    }).join(``);
+  }
+
+  var filters = [
+    { key: `all`, label: `全部 90 天 (15 項)` },
+    { key: `p1`, label: `Phase 1：D1–30` },
+    { key: `p2`, label: `Phase 2：D31–60` },
+    { key: `p3`, label: `Phase 3：D61–90` },
+    { key: `pending`, label: `僅看未完成` }
+  ];
+  var filterEl = document.getElementById(`blueprint-phase-filters`);
+  if (filterEl) {
+    filterEl.innerHTML = filters.map(function (f) {
+      var active = appState.blueprintPhaseFilter === f.key;
+      return `<button type="button" class="btn btn-secondary ` + (active ? `is-active` : ``) + `" onclick="setBlueprintPhaseFilter('` + f.key + `')">` + escapeHtml(f.label) + `</button>`;
+    }).join(``);
+  }
+
+  var gridEl = document.getElementById(`milestone-grid`);
+  if (gridEl) {
+    var items = BLUEPRINT_MILESTONES.filter(function (m) {
+      if (appState.blueprintPhaseFilter === `all`) return true;
+      if (appState.blueprintPhaseFilter === `pending`) return appState.completedMilestones.indexOf(m.id) < 0;
+      return m.phase === appState.blueprintPhaseFilter;
+    });
+
+    if (items.length === 0) {
+      gridEl.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <strong>此篩選檢視下沒有待辦項目</strong>
+          <span class="section-sub">恭喜！您已完成所有篩選條件下的 90 天里程碑。</span>
+          <button type="button" class="btn btn-secondary" onclick="setBlueprintPhaseFilter('all')">檢視全部 90 天藍圖</button>
+        </div>
+      `;
+    } else {
+      gridEl.innerHTML = items.map(function (m) {
+        var isDone = appState.completedMilestones.indexOf(m.id) >= 0;
+        var skillObj = SKILLS_DATA.find(function (x) { return x.id === m.skill; });
+        var noteVal = appState.milestoneNotes[m.id] || ``;
+        return `
+          <div class="milestone-card ` + (isDone ? `is-done` : ``) + `">
+            <div class="milestone-head">
+              <button type="button" class="check-btn" aria-pressed="` + (isDone ? `true` : `false`) + `" aria-label="切換完成狀態：` + escapeHtml(m.title) + `" onclick="toggleMilestone('` + m.id + `')">
+                <i data-lucide="` + (isDone ? `check` : `square`) + `" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <div class="stack-sm" style="flex: 1;">
+                <div class="row-between">
+                  <span class="index-num">` + escapeHtml(m.week) + `</span>
+                  <button type="button" class="tag tag-gold" style="border: none; cursor: pointer;" onclick="jumpToSkill('` + m.skill + `')">Skill ` + (skillObj ? skillObj.num : ``) + `</button>
+                </div>
+                <strong style="line-height: 1.35;">` + escapeHtml(m.title) + `</strong>
+              </div>
+            </div>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);"><strong>交付標準：</strong>` + escapeHtml(m.deliverable) + `</p>
+            <div class="field-group">
+              <label class="field-label" for="note-` + m.id + `">我的量化戰果／執行備註（選填）</label>
+              <input type="text" id="note-` + m.id + `" class="milestone-note-input" value="` + escapeHtml(noteVal) + `" placeholder="例：已省下每週 4 小時，錯誤率降至 0…" oninput="updateMilestoneNote('` + m.id + `', this.value)">
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+  }
+
+  renderBlueprintChart();
+  refreshIcons();
+}
+
+// =========================================================================
+// 9. INITIALIZATION
+// =========================================================================
+
+async function initDashboard() {
+  await loadInitialState();
+  renderTopKPIs();
+  renderFlywheel();
+  renderSkillsSection();
+  renderMatrixSection();
+  renderBlueprintSection();
+  refreshIcons();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initDashboard);
+</script>
+</body>
+</html>

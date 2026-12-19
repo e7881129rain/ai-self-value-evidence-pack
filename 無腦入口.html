@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head><script type='text/javascript' nonce='EsPbndHvzqG4xIjIMqQ0Dw==' src='https://contribution.usercontent.google.com/ZRGKuwsw7wEzMyvF1jQAWi_x078bPQjjmj_AiNfgaTmBgjoeAjh0Qs-P3a9B7xat8dodZTVGOBhk7O6zMOu40f3W_PrAt0wDj0OdEvDxcwzKA8_FOwXfLdcTykrnLSVNg-8p8x8LrCzqhMUlr2lVFbOEAHJ6iGbXA6Ij_iQCoQuuZfyd7NIMfuNGQ1PXiTH9z9YCApbYk7GzoIIFhZzTwVCzh8DCeZFWN9pjQ5xWWZEkh-tboyAd-grquARrxFkguFIxvy9rf9vTR1vHalZy026OyJGXgNj6u8BQVdPYguJVTiYuMqhIkxPshlWrMxGWl3TjiHddhfMEh78oQfR2ZcY8ycoS3paljatHp6mD4yTRaOOCbS-IEWLWfzJiKIzRaXK24kFlPZdR3Ft_Ed9XywKrvPH0t_jSC2aROfAFa15j4SmmNMJDT_A_l0t0593SekBzJF_z7FiLmJGkuHatXKoph0_YvrZXQ7ph-BP7WsA33CdsurXN1z4qpOTAngw_4rM78doYW9_1_AmSVKArl8-FEBGo7vneRq04oC80MNQTtdnEeDRrQMyRQrLhKcbzosCrpFvarpNr4dAJ3juQsoADtHmpHb2dsKfHPR7p3PXLjjqSoqjRw0hnf9PzpYU7qGvXeS2fod1pAfNoibtRvJikztWID3tqJKwbqL32YZ4IkkIbVgS2MoLXvWCS3AEW62AIo6Bh401KnA-NrXmBGJh6NATwt9-gPz2PKmFFUrY-dI04F5pX2w4v-MrmeEE0qr9O4buH91zusA65qAldIe_rgLE3wczvcNGNBGNuezRVdiILDRimqQBMiqRB9F-LizlYPD61LpnquA1EOf0yOd9Ee_eipE1bskDwPtOAWlDJGr3ibonfczQNgX_LQsqv-shCg1PBK2Wq370'></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="briefing">
+<title>AI時代下的自我價值證據包｜無腦入口</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing style tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* 2. Traditional Chinese & Briefing typography pairing */
+  --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+  --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+  /* Shape & borders */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* 3. Shared semantic, type scale, spacing, and motion tokens */
+  --positive: #2b6e52;
+  --positive-bg: #e7f3ed;
+  --warning: #9a5b00;
+  --warning-bg: #fdf2dc;
+  --error-bg: #fbeae8;
+  --tag-bg: #f5e6c4;
+  --secondary-tint: #eaf2f5;
+  --btn-secondary-border: #c8c4b8;
+  --focus: #1f4e5f;
+
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1240px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Dossier section bars */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--label-size);
+  letter-spacing: 0.04em;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: 0;
+}
+.en-mono {
+  font-family: var(--font-label);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--surface-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+}
+
+/* Header & Masthead */
+.masthead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 700;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0;
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  color: var(--secondary);
+  margin: 0;
+  max-width: 68ch;
+  line-height: 1.5;
+}
+.section-heading {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.2;
+  margin: 0;
+  color: var(--on-surface);
+}
+.section-sub {
+  font-size: var(--body-size);
+  color: var(--on-surface-variant);
+  margin: var(--space-xs) 0 0 0;
+  max-width: 68ch;
+}
+
+/* Quick Jump Nav */
+.quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.nav-link:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+
+/* Figure cards & KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.kpi-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+.kpi-value {
+  font-family: var(--font-headline);
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.15;
+  color: var(--on-surface);
+}
+.kpi-foot {
+  font-size: var(--label-size);
+  color: var(--secondary);
+  font-weight: 500;
+}
+.kpi-foot.warn { color: var(--error); }
+.kpi-foot.good { color: var(--positive); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--secondary);
+}
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--btn-secondary-border);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+.btn-accent {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--outline);
+}
+.btn-accent:hover:not(:disabled) {
+  background: var(--tag-bg);
+}
+.btn-danger {
+  background: var(--error-bg);
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--error);
+  color: var(--on-error);
+}
+.btn.is-active {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+
+/* Chips & Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--label-size);
+  font-weight: 600;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  background: var(--tag-bg);
+  color: var(--tertiary);
+}
+.tag-slate {
+  background: var(--secondary-tint);
+  color: var(--secondary);
+}
+.tag-positive {
+  background: var(--positive-bg);
+  color: var(--positive);
+}
+.tag-error {
+  background: var(--error-bg);
+  color: var(--error);
+}
+.tag-gold {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+/* Section 01: Competency Flywheel */
+.flywheel-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.flywheel-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.flywheel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.flywheel-svg-box {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-sm) 0;
+}
+.flywheel-svg {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  overflow: visible;
+}
+.fw-ring-bg {
+  fill: none;
+  stroke: var(--outline-variant);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.fw-ring-active {
+  fill: none;
+  stroke: var(--data-1);
+  stroke-width: 3;
+  transition: stroke var(--dur-short) var(--ease-out), transform var(--dur-long) var(--ease-out);
+  transform-origin: 220px 220px;
+}
+.fw-ring-active.stall-mode {
+  stroke: var(--data-4);
+  stroke-dasharray: 8 6;
+}
+.fw-node {
+  cursor: pointer;
+}
+.fw-node-circle {
+  fill: var(--surface-container-low);
+  stroke: var(--outline-variant);
+  stroke-width: 1.5;
+  transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+}
+.fw-node:hover .fw-node-circle {
+  stroke: var(--secondary);
+  fill: var(--surface-container);
+}
+.fw-node.active .fw-node-circle {
+  fill: var(--primary);
+  stroke: var(--primary);
+}
+.fw-node.stall-blocked .fw-node-circle {
+  fill: var(--surface-container);
+  stroke: var(--outline-variant);
+  opacity: 0.55;
+}
+.fw-node.stall-alert .fw-node-circle {
+  fill: var(--error-bg);
+  stroke: var(--error);
+  stroke-width: 2.5;
+}
+.fw-node-num {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--secondary);
+  pointer-events: none;
+}
+.fw-node.active .fw-node-num {
+  fill: var(--primary-container);
+}
+.fw-node-title {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: var(--on-surface);
+  pointer-events: none;
+}
+.fw-node.active .fw-node-title {
+  fill: var(--on-primary);
+}
+.fw-node.stall-alert .fw-node-title {
+  fill: var(--error);
+}
+.fw-center-circle {
+  fill: var(--surface-container);
+  stroke: var(--outline);
+  stroke-width: 1.5;
+}
+.fw-center-circle.stall-mode {
+  fill: var(--error-bg);
+  stroke: var(--error);
+}
+.fw-center-title {
+  font-family: var(--font-headline);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--on-surface);
+}
+.fw-center-sub {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--secondary);
+}
+.fw-center-sub.stall-mode {
+  fill: var(--error);
+}
+.flywheel-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.detail-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md);
+  border-radius: 0 0 var(--rounded) var(--rounded);
+}
+.aside-box.warn {
+  background: var(--error-bg);
+  border-top-color: var(--error);
+}
+
+/* Section 02: 5 Skills */
+.skill-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.skill-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.skill-card:hover {
+  border-color: var(--secondary);
+}
+.skill-card.active {
+  border-color: var(--primary);
+  box-shadow: inset 0 3px 0 var(--primary-container);
+  background: var(--surface-container-low);
+}
+.skill-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+.skill-card-title {
+  font-family: var(--font-headline);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+  line-height: 1.3;
+}
+.skill-card-sub {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+.skill-mastery-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.skill-mastery-btn.mastered {
+  background: var(--positive-bg);
+  color: var(--positive);
+  border-color: var(--positive);
+}
+
+.skill-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.briefing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  background: var(--surface-container-low);
+}
+.briefing-table th {
+  text-align: left;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+  background: var(--surface-container);
+  border-bottom: var(--section-rule);
+  padding: var(--space-sm) var(--space-md);
+}
+.briefing-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.briefing-table tr.is-selected {
+  background: var(--secondary-tint);
+}
+.briefing-table tbody tr.clickable-row {
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.briefing-table tbody tr.clickable-row:hover {
+  background: var(--surface-container);
+}
+
+/* Prompt box */
+.prompt-box {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 260px;
+  overflow-y: auto;
+  color: var(--on-surface);
+}
+.copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.inline-feedback {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--positive);
+}
+
+/* Form controls */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.field-input, .field-select, .field-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border: 1px solid var(--btn-secondary-border);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.field-select {
+  padding-right: var(--space-xl);
+}
+.field-textarea {
+  min-height: 76px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.field-input:focus, .field-select:focus, .field-textarea:focus {
+  border-color: var(--focus);
+}
+
+/* Nash & Brief interactive lab */
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.slider-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.range-input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--secondary);
+  cursor: pointer;
+}
+.nash-bar {
+  display: flex;
+  height: 28px;
+  width: 100%;
+  border-radius: var(--rounded);
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container);
+}
+.nash-seg-batna {
+  background: var(--data-1);
+  color: var(--on-primary);
+  font-size: var(--label-size);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: width var(--dur-short) var(--ease-out);
+}
+.nash-seg-user {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: var(--label-size);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: width var(--dur-short) var(--ease-out);
+}
+.nash-seg-comp {
+  background: var(--data-context);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+/* Section 03: Trigger Matrix */
+.diagnostic-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+}
+.diag-q {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+}
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.matrix-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Section 04: 90-Day Blueprint */
+.blueprint-top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+.chart-wrap {
+  position: relative;
+  min-height: 290px;
+  width: 100%;
+}
+.phase-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  justify-content: center;
+}
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--data-1);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.progress-fill.p2 { background: var(--data-2); }
+.progress-fill.p3 { background: var(--data-3); }
+
+.milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.milestone-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.milestone-card.is-done {
+  border-color: var(--positive);
+  background: var(--positive-bg);
+}
+.milestone-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+.check-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--rounded);
+  border: 1.5px solid var(--outline);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.milestone-card.is-done .check-btn {
+  background: var(--positive);
+  border-color: var(--positive);
+  color: var(--on-error);
+}
+.milestone-note-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 0.85rem;
+}
+
+/* Container query example on card wrappers */
+.card-wrapper { container-type: inline-size; }
+@container (max-width: 420px) {
+  .detail-grid-2 { grid-template-columns: 1fr; }
+}
+
+/* Empty state */
+.empty-state {
+  padding: var(--space-xl);
+  text-align: center;
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Footer sources */
+.sources-footer {
+  border-top: var(--section-rule);
+  padding-top: var(--space-md);
+  color: var(--on-surface-variant);
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Utility spacing */
+.stack-sm { display: flex; flex-direction: column; gap: var(--space-sm); }
+.stack-md { display: flex; flex-direction: column; gap: var(--space-md); }
+.stack-lg { display: flex; flex-direction: column; gap: var(--space-lg); }
+.row-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* Responsive breakpoint */
+@media (max-width: 900px) {
+  .flywheel-layout,
+  .skill-workbench,
+  .matrix-layout,
+  .blueprint-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .figure-card {
+    padding: var(--space-md);
+  }
+  .slider-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:#eef3f1;--card:#ffffff;--opt:#ffffff;--field:#ffffff;--line:#d5e0da;--text:#1c2b26;--muted:#5a6d67;--accent:#0b6b57;--tagbg:#e3f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1512;--card:#12201a;--opt:#16261e;--field:#0e1a15;--line:#2a4a3b;--text:#e6f4ee;--muted:#9fc7b8;--accent:#45c98a;--tagbg:#123c30}}
+</style>
+</head>
+<body style="background:var(--bg);color:var(--text);margin:0;min-height:100vh">
+<!-- 無腦入口（離線可用，不上傳內容；分流規則以 router.md 為準） -->
+<section id="wunao" style="max-width:640px;margin:24px auto;padding:0 16px;font-family:-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif">
+  <h1 style="font-size:24px;margin:8px 0 4px">無腦入口</h1>
+  <p style="color:var(--muted);line-height:1.6;margin:0 0 16px">不用讀文件。回答 6 題，答完會給你下一步，和一段可以直接貼給 AI 的文字。不確定就選「不確定」。想看全貌再開同資料夾的「儀表板.html」。</p>
+  <div id="wn-app" style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)"></div>
+</section>
+<script>
+(function(){
+"use strict";
+var QUESTIONS=[
+ {q:"你有權限處理這個問題，也能合法使用需要的資料嗎？",hint:"例如主管同意你改善這個流程，資料可以拿來分析。沒有把握就選不確定。",options:[
+  {v:"yes",label:"有，主管同意，資料也能用",desc:"主管已明確同意你改善這個流程，需要的資料也能合法拿來分析；選這個，下一步是量測現況基準"},
+  {v:"no",label:"沒有，還沒取得同意或資料不能用",desc:"還沒取得主管同意，或資料不能合法使用；選這個，先確認權限界線，或換成自己能控制的小問題"},
+  {v:"unsure",label:"不確定，不清楚界線在哪",desc:"不清楚能不能做、資料能不能用、要問誰；選這個，先問清楚界線，不硬做公司級專案"}]},
+ {q:"你知道現在要花多少時間、成本，或多久出錯一次嗎？",hint:"改善前先有數字，改善後才比得出來。",options:[
+  {v:"yes",label:"知道，而且有紀錄",desc:"有寫下來的數字，例如每週花 3 小時、每月出錯 5 次；選這個，改善前後才比得出差異"},
+  {v:"no",label:"大概知道，但沒有紀錄",desc:"大概知道要花多久，但沒有紀錄、只是憑感覺；選這個，先記錄一到兩週，估計不能當證據"},
+  {v:"unsure",label:"完全不知道",desc:"完全沒量過時間、成本或錯誤次數；選這個，先記錄一到兩週現況，再談改善與效益"}]},
+ {q:"你做出的成果，已經有人真的在用了嗎？",hint:"不是你自己試過就算，要有真實使用者採用。",options:[
+  {v:"yes",label:"有人在用",desc:"同事或真實使用者已經持續在用，不只是試用一次；選這個，下一步整理使用紀錄與前後數據"},
+  {v:"no",label:"只有我自己試過",desc:"成果只有你自己試過，還沒人真的採用；選這個，先找真實使用者試用並記錄回饋與異常"},
+  {v:"unsure",label:"還沒做出來",desc:"成果還沒做出來，或只有想法；選這個，先做最小可用版本，再找真實使用者試用"}]},
+ {q:"公司近期有調薪、獎金或職務調整的時機嗎？",hint:"例如年度調薪、績效考核、預算編列的時間點。",options:[
+  {v:"yes",label:"有，時間大概知道",desc:"知道調薪、獎金、績效或預算編列的大概時間；選這個，可以倒推準備談判材料與證據"},
+  {v:"no",label:"沒有，近期沒有這種時機",desc:"近期沒有調薪、獎金或職務調整時機；選這個，先累積證據與選項，不硬談、不威脅"},
+  {v:"unsure",label:"不知道公司的週期",desc:"不知道公司調薪與預算週期，也不知道下一個時間點；選這個，先查制度與關鍵日期"}]},
+ {q:"如果談不成，你有真的會採取的退路嗎？",hint:"退路要可信：未過期、你真的願意接受。不要用假 Offer。",options:[
+  {v:"yes",label:"有可信退路",desc:"外部選項未過期、總薪酬與條件可比、你真的願意接受，或明確維持現況；不要用假 Offer"},
+  {v:"no",label:"沒有退路",desc:"談不成也沒有其他可接受的選擇；選這個，先累積技能、證據與外部選項，不威脅離職"},
+  {v:"unsure",label:"不確定算不算",desc:"不確定手上的選項算不算退路；選這個，先確認期限、總薪酬、工作內容與你是否真的願意去"}]},
+ {q:"你知道誰能決定、要走什麼流程嗎？",hint:"包括決策者、HR 流程與薪資帶限制。",options:[
+  {v:"yes",label:"知道",desc:"知道誰能決定、要走哪些 HR 流程、薪資帶上限在哪；選這個，談判材料才對得到決策者"},
+  {v:"no",label:"大概知道",desc:"大概知道要找誰，但流程、預算來源與薪資帶細節未確認；選這個，先把制度問清楚"},
+  {v:"unsure",label:"不知道",desc:"不知道誰能決定、流程怎麼走、限制在哪；選這個，先查清楚決策流程再準備談判"}]}];
+var LABELS={yes:"有",no:"沒有",unsure:"不確定"};
+var STATES={
+ personal:{entry:"Skill A：個人可控小專案",deliverable:"一頁問題定義與權限確認清單",stop:"無法取得授權就換題，不硬做",file:"skills/value-project-evidence/SKILL.md"},
+ baseline:{entry:"Skill A：基準建立",deliverable:"基準表：時間／成本／錯誤／等待",stop:"沒有基準就不得宣稱效益",file:"skills/value-project-evidence/SKILL.md"},
+ trial:{entry:"Skill A：最小試作",deliverable:"試用紀錄、成本與異常清單",stop:"無人採用或風險過高就修正／停止",file:"skills/value-project-evidence/SKILL.md"},
+ evidence:{entry:"Skill A：證據整理",deliverable:"證據表：歸因、成本、信心等級",stop:"證據不足就累積，不進入談薪",file:"skills/value-project-evidence/SKILL.md"},
+ timing:{entry:"Skill B：時機準備",deliverable:"制度時機表與下一步日期",stop:"未到時機不硬談",file:"skills/negotiation-preparation/SKILL.md"},
+ options:{entry:"Skill B：選項準備",deliverable:"談判包草稿與備案清單",stop:"不使用假 Offer 或威脅",file:"skills/negotiation-preparation/SKILL.md"},
+ formal:{entry:"Skill B：正式談判準備",deliverable:"目標區間、替代方案、書面確認清單",stop:"Nash 剩餘 ≤0 時不給假目標",file:"skills/negotiation-preparation/SKILL.md"}};
+function route(a){
+ if(a[0]!=="yes")return"personal";
+ if(a[2]==="yes"&&a[1]!=="yes")return"evidence";
+ if(a[1]!=="yes")return"baseline";
+ if(a[2]!=="yes")return"trial";
+ if(a[3]!=="yes")return"timing";
+ if(a[4]!=="yes"||a[5]!=="yes")return"options";
+ return"formal";}
+function buildPrompt(a,job,problem){
+ var s=STATES[route(a)];
+ var lines=QUESTIONS.map(function(item,i){return(i+1)+". "+item.q+" → "+LABELS[a[i]];});
+ return"依 router 判斷我的狀態，只給我一個入口、一個本輪交付物、一個停止條件。\n"
+ +"入口頁分流結果："+s.entry+"；本輪交付物："+s.deliverable+"；停止條件："+s.stop+"。\n"
+ +"我的 6 題答案：\n"+lines.join("\n")+"\n"
+ +(job?"我的工作："+job+"\n":"我的工作：（請先問我）\n")
+ +(problem?"我想改善的問題："+problem+"\n":"我想改善的問題：（請先問我）\n")
+ +"資訊不足最多問 5 個選擇題，我沒答完不要替我決定。\n"
+ +"所有效益標示基準、歸因、成本與信心等級；不得承諾加薪或零錯誤。\n"
+ +"不得要求我提供公司或客戶機密資料；需要資料時先問資料分級與去識別化方式。\n"
+ +"如果我有附上 router.md、glossary.md 和對應的 SKILL.md，請照那三份執行；沒有附就先用白話帶我完成本輪交付物，並告訴我下一個要開的檔案。";}
+window.__wunaoRoute=route; window.__wunaoPrompt=buildPrompt;
+var answers=[],step=0,app=document.getElementById("wn-app");
+var BTN="display:block;width:100%;padding:16px;margin:10px 0;font-size:18px;border-radius:12px;border:2px solid var(--line);background:var(--opt);color:var(--text);cursor:pointer;text-align:left";
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML;}
+function showQuestion(){
+ var item=QUESTIONS[step];
+ app.innerHTML='<div style="color:var(--muted);font-size:14px;margin-bottom:8px">第 '+(step+1)+' / 6 題</div>'
+ +'<p style="font-size:20px;font-weight:700;line-height:1.5;margin:0 0 6px">'+esc(item.q)+'</p>'
+ +'<p style="color:var(--muted);line-height:1.6;margin:0 0 16px">'+esc(item.hint)+'</p>'
+ +item.options.map(function(o){return'<button style="'+BTN+'" data-v="'+o.v+'"><strong>'+esc(o.label)+'</strong><br><span style="font-size:14px;color:var(--muted)">'+esc(o.desc)+'</span></button>';}).join("")
+ +(step>0?'<button id="wn-back" style="'+BTN+';text-align:center;font-size:15px;color:var(--muted);border:none">← 上一題</button>':"");
+ app.querySelectorAll("button[data-v]").forEach(function(b){
+  b.onclick=function(){answers[step]=b.dataset.v;step++;if(step<6)showQuestion();else showResult();};});
+ var back=document.getElementById("wn-back");
+ if(back)back.onclick=function(){step--;showQuestion();};}
+function saveState(){try{localStorage.setItem("wn-save",JSON.stringify({answers:answers,job:(document.getElementById("wn-job")||{}).value||"",problem:(document.getElementById("wn-problem")||{}).value||""}));}catch(e){}}
+function showResult(){saveState();
+ var s=STATES[route(answers)];
+ app.innerHTML='<span style="display:inline-block;background:var(--tagbg);color:var(--accent);border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px">你的下一步</span>'
+ +'<h2 style="font-size:20px;margin:12px 0">'+esc(s.entry)+'</h2>'
+ +'<p style="line-height:1.7"><strong>本輪交付物：</strong>'+esc(s.deliverable)+'</p>'
+ +'<p style="line-height:1.7"><strong>停止條件：</strong>'+esc(s.stop)+'</p>'
+ +'<label style="display:block;margin:14px 0 6px;font-weight:600">你的工作（可留空）<input id="wn-job" style="width:100%;padding:12px;font-size:16px;border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:10px;margin-top:6px" placeholder="例如：行政專員，負責每週報表"></label>'
+ +'<label style="display:block;margin:14px 0 6px;font-weight:600">想改善的問題（可留空）<input id="wn-problem" style="width:100%;padding:12px;font-size:16px;border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:10px;margin-top:6px" placeholder="例如：報表整理每週花 3 小時"></label>'
+ +'<label style="display:block;margin:14px 0 6px;font-weight:600">複製這段，貼給 AI<textarea id="wn-prompt" readonly style="width:100%;min-height:180px;padding:12px;font-size:16px;border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:10px;margin-top:6px;line-height:1.6"></textarea></label>'
+ +'<button id="wn-copy" style="'+BTN+';background:var(--accent);color:#fff;border-color:var(--accent);text-align:center;font-weight:700">複製這段，貼給 AI</button>'
+ +'<button id="wn-download" style="'+BTN+';text-align:center">下載文字檔</button>'
+ +'<p style="color:var(--muted);font-size:14px;line-height:1.6">有大禮包時，再一起丟給 AI 這 3 份：<code>router.md</code>、<code>glossary.md</code>、<code>'+esc(s.file)+'</code>。沒有檔案，只貼上面這段也能開始。做完本輪交付物，回到這頁重答 6 題。</p>'
+ +'<p style="color:var(--muted);font-size:14px">答錯了？點任一題改答案，會即時重新分流：</p>'
+ +answers.map(function(v,i){return'<button data-i="'+i+'" style="'+BTN+';font-size:15px;padding:10px 14px">第 '+(i+1)+' 題：'+LABELS[v]+'</button>';}).join("")
+ +'<button id="wn-restart" style="'+BTN+';text-align:center;font-size:15px;color:var(--muted);border:none">重新作答</button>';
+ var job=document.getElementById("wn-job"),problem=document.getElementById("wn-problem"),prompt=document.getElementById("wn-prompt");
+ function refresh(){prompt.value=buildPrompt(answers,job.value.trim(),problem.value.trim());}
+ job.oninput=problem.oninput=function(){refresh();saveState();};refresh();
+ document.getElementById("wn-copy").onclick=function(){
+  var btn=this;
+  function done(){btn.textContent="已複製，貼給 AI 就好";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(prompt.value).then(done,function(){prompt.select();btn.textContent="複製被擋住了，已全選，請手動複製";});
+  }else{prompt.select();btn.textContent="已全選，請手動複製";}};
+ document.getElementById("wn-download").onclick=function(){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([prompt.value],{type:"text/plain;charset=utf-8"}));
+  a.download="貼給AI.txt";a.click();URL.revokeObjectURL(a.href);};
+ app.querySelectorAll("button[data-i]").forEach(function(b){
+  b.onclick=function(){step=Number(b.dataset.i);showQuestion();};});
+ document.getElementById("wn-restart").onclick=function(){answers=[];step=0;showQuestion();};}
+try{var saved=JSON.parse(localStorage.getItem("wn-save")||"null");
+ if(saved&&saved.answers&&saved.answers.length===6){answers=saved.answers;showResult();
+  var j=document.getElementById("wn-job"),pr=document.getElementById("wn-problem");
+  if(j&&saved.job)j.value=saved.job; if(pr&&saved.problem)pr.value=saved.problem;
+  j.dispatchEvent(new Event("input"));}
+ else showQuestion();}catch(e){showQuestion();}
+})();
+</script>
+</body>
+</html>
