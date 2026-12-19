@@ -1022,7 +1022,7 @@ function route(a){
 function buildPrompt(a,job,problem){
  var s=STATES[route(a)];
  var lines=QUESTIONS.map(function(item,i){return(i+1)+". "+item.q+" → "+LABELS[a[i]];});
- return"依 router 判斷我的狀態，只給我一個入口、一個本輪交付物、一個停止條件。\n"
+ return"依 router 判斷我的狀態，只給我一個入口、一個本輪交付物、一個停止條件。入口頁分流結果已定，不得改入口、不得跳站；基準不完整就先做基準建立，不要直接進試作或談判。\n"
  +"入口頁分流結果："+s.entry+"；本輪交付物："+s.deliverable+"；停止條件："+s.stop+"。\n"
  +"我的 6 題答案：\n"+lines.join("\n")+"\n"
  +(job?"我的工作："+job+"\n":"我的工作：（請先問我）\n")
